@@ -200,6 +200,7 @@
 
     <div class="sidebar">
         <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
+        <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
         <!-- 다른 카테고리들은 여기에 추가 예정 -->
     </div>
 
@@ -219,6 +220,24 @@
                             <div class="image-placeholder">
                                 <img src="LWH-${i}.png" alt="LWH-${i}">
                                 <span>LWH-${i}</span>
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+        </div>
+
+        <!-- BYU 갤러리 섹션 -->
+        <div id="byu-gallery" class="gallery-section">
+            <h2>BYU 갤러리</h2>
+            <div class="image-grid">
+                <script>
+                    // JavaScript로 BYU-1.png부터 BYU-45.png까지 동적으로 생성
+                    for (let i = 1; i <= 45; i++) {
+                        document.write(`
+                            <div class="image-placeholder">
+                                <img src="BYU-${i}.png" alt="BYU-${i}">
+                                <span>BYU-${i}</span>
                             </div>
                         `);
                     }
