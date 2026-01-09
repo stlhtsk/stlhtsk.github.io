@@ -199,8 +199,11 @@
     </label>
 
     <div class="sidebar">
+        <!-- 홈으로 가는 버튼 (카테고리 진입 시에만 표시) -->
+        <a href="#" id="home-link" onclick="goHome(); return false;" style="display: none;">홈</a>
         <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
         <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
+        <a href="#" onclick="showGallery('osw-gallery'); return false;">OSW</a>
         <!-- 다른 카테고리들은 여기에 추가 예정 -->
     </div>
 
@@ -245,11 +248,35 @@
             </div>
         </div>
 
+        <!-- OSW 갤러리 섹션 추가 -->
+        <div id="osw-gallery" class="gallery-section">
+            <h2>OSW 갤러리</h2>
+            <div class="image-grid">
+                <script>
+                    // JavaScript로 OSW-1.png부터 OSW-5.png까지 동적으로 생성
+                    for (let i = 1; i <= 5; i++) {
+                        document.write(`
+                            <div class="image-placeholder">
+                                <img src="OSW-${i}.png" alt="OSW-${i}">
+                                <span>OSW-${i}</span>
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+        </div>
+
         <!-- 기본 메시지 (갤러리가 활성화되지 않았을 때만 보이도록) -->
         <p id="default-message">갤러리</p>
     </div>
 
     <script>
+        // 홈으로 돌아가는 함수
+        function goHome() {
+            window.location.hash = ''; // URL 해시를 비워서 default-message를 보여주도록 함
+            // hashchange 이벤트가 호출되어 처리됨
+        }
+
         function showGallery(galleryId) {
             // 모든 갤러리 섹션 숨기기
             document.querySelectorAll('.gallery-section').forEach(section => {
@@ -263,11 +290,13 @@
             if (selectedGallery) {
                 selectedGallery.style.display = 'block';
                 // 갤러리가 나타날 때 스크롤을 맨 위로 올림
-                // 스크롤을 담당하는 main-content에 적용
                 document.querySelector('.main-content').scrollTop = 0;
 
                 // URL 해시 업데이트: 새로고침 시 이 카테고리가 유지되도록
                 window.location.hash = galleryId;
+
+                // 홈 버튼을 표시
+                document.getElementById('home-link').style.display = 'block';
             }
 
             // 메뉴 닫기 (선택 사항)
@@ -277,6 +306,7 @@
         // 페이지 로드 시 실행되는 함수
         document.addEventListener('DOMContentLoaded', () => {
             const defaultMessage = document.getElementById('default-message');
+            const homeLink = document.getElementById('home-link');
             const hash = window.location.hash; // URL의 해시값 (예: #lwh-gallery)
 
             if (hash) {
@@ -285,24 +315,21 @@
                 showGallery(galleryId);
             } else {
                 // URL에 해시가 없으면 기본 메시지를 보여줌
-                let gallerySectionVisible = false;
+                // 모든 갤러리 섹션 숨기기
                 document.querySelectorAll('.gallery-section').forEach(section => {
-                    if (section.style.display === 'block') {
-                        gallerySectionVisible = true;
-                    }
+                    section.style.display = 'none';
                 });
-
-                if (!gallerySectionVisible) {
-                    defaultMessage.style.display = 'flex'; /* 중앙 정렬을 위해 flex로 변경 */
-                } else {
-                    defaultMessage.style.display = 'none';
-                }
+                defaultMessage.style.display = 'flex'; /* 중앙 정렬을 위해 flex로 변경 */
+                homeLink.style.display = 'none'; // 홈 버튼 숨김
             }
         });
 
         // 사용자가 뒤로가기/앞으로가기 버튼을 눌렀을 때도 페이지 상태를 업데이트
         window.addEventListener('hashchange', () => {
+            const defaultMessage = document.getElementById('default-message');
+            const homeLink = document.getElementById('home-link');
             const hash = window.location.hash;
+
             if (hash) {
                 const galleryId = hash.substring(1);
                 showGallery(galleryId);
@@ -311,7 +338,8 @@
                 document.querySelectorAll('.gallery-section').forEach(section => {
                     section.style.display = 'none';
                 });
-                document.getElementById('default-message').style.display = 'flex';
+                defaultMessage.style.display = 'flex';
+                homeLink.style.display = 'none'; // 홈 버튼 숨김
             }
         });
     </script>
