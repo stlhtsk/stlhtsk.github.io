@@ -1,40 +1,371 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>갤러리</title>
-    <style>
-        html, body {
-            height: 100%; /* HTML과 Body가 뷰포트의 전체 높이를 차지하도록 설정 */
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f8f8f8;
-            color: #333;
-            overflow: hidden; /* Body의 기본 스크롤을 막아서, 원하는 영역에서만 스크롤되도록 함 */
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>갤러리</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    flex-shrink: 0;
+  }
+  h1#header-title {
+    margin: 0;
+    color: #333;
+    cursor: pointer;
+    display: inline-block;
+    padding: 0 10px;
+    box-sizing: border-box;
+    user-select: none;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  .hamburger-icon {
+    display: block;
+    width: 30px;
+    height: 20px;
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+  .hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    border-radius: 3px;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+  }
+  .hamburger-icon span:nth-child(1) { top: 0; }
+  .hamburger-icon span:nth-child(2) { top: 8px; }
+  .hamburger-icon span:nth-child(3) { top: 16px; }
+  .menu-toggle:checked + .hamburger-icon span:nth-child(1) {
+    transform: translateY(8px) rotate(-45deg);
+  }
+  .menu-toggle:checked + .hamburger-icon span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle:checked + .hamburger-icon span:nth-child(3) {
+    transform: translateY(-8px) rotate(45deg);
+  }
+  .sidebar {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    top: 0;
+    right: -250px;
+    background-color: #222;
+    overflow-x: hidden;
+    transition: right 0.5s ease;
+    padding-top: 60px;
+    z-index: 1000;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+  }
+  .sidebar a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 20px;
+    color: #f1f1f1;
+    display: block;
+    transition: 0.3s;
+    user-select: none;
+  }
+  .sidebar a:hover {
+    color: #fff;
+    background-color: #575757;
+  }
+  .menu-toggle:checked ~ .sidebar {
+    right: 0;
+  }
+  .main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery-section {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+  .gallery-section h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  .image-placeholder {
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    font-size: 1em;
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .image-placeholder img {
+    width: 100%;
+    height: calc(100% - 20px);
+    object-fit: cover;
+    display: block;
+  }
+  .image-placeholder span {
+    font-size: 0.9em;
+    color: #444;
+    margin-top: 5px;
+  }
+  #default-message {
+    display: flex;
+    font-size: 2em;
+    color: #555;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" />
+<label for="menu-toggle" class="hamburger-icon">
+  <span></span>
+  <span></span>
+  <span></span>
+</label>
 
-        body {
-            display: flex;
-            flex-direction: column; /* 헤더와 메인 콘텐츠를 세로로 배치 */
-        }
+<div class="sidebar" id="sidebar">
+  <a href="#" id="home-link" onclick="goHome(); return false;" style="display:none;">홈</a>
+  <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
+  <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
+  <a href="#" onclick="showGallery('osw-gallery'); return false;">OSW</a>
+</div>
 
-        /* 헤더 스타일 */
-        header {
-            background-color: #ffffff;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: relative;
-            flex-shrink: 0; /* 헤더가 줄어들지 않도록 고정 */
-        }
+<header>
+  <h1 id="header-title" onclick="headerTitleClicked()">갤러리</h1>
+</header>
 
-        /* 갤러리 글씨 (홈 버튼) 스타일 */
-        h1#header-title { /* h1 태그에 id 추가 */
-            margin: 0;
-            color: #333;
-            cursor: pointer;
-            display: inline-block; /* 텍스트 크기만큼만 영역 차지 */
+<div class="main-content">
+  <div id="lwh-gallery" class="gallery-section">
+    <h2>LWH 갤러리</h2>
+    <div id="lwh-grid" class="image-grid"></div>
+  </div>
+
+  <div id="byu-gallery" class="gallery-section">
+    <h2>BYU 갤러리</h2>
+    <div id="byu-grid" class="image-grid"></div>
+  </div>
+
+  <div id="osw-gallery" class="gallery-section">
+    <h2>OSW 갤러리</h2>
+    <div id="osw-grid" class="image-grid"></div>
+  </div>
+
+  <p id="default-message">갤러리</p>
+</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const menuToggle = document.getElementById('menu-toggle');
+  const homeLink = document.getElementById('home-link');
+  const headerTitle = document.getElementById('header-title');
+  const sidebarWidth = 250;
+  let touchStartX = 0;
+  let isDragging = false;
+  let currentSidebarRight = -sidebarWidth;
+
+  // 이미지 그리드 생성 (한 번만 호출)
+  function createImageGrid(containerId, prefix, count) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = ''; // 중복 생성 방지
+    for (let i = 1; i <= count; i++) {
+      const div = document.createElement('div');
+      div.className = 'image-placeholder';
+      const img = document.createElement('img');
+      img.src = `${prefix}-${i}.png`;
+      img.alt = `${prefix}-${i}`;
+      const span = document.createElement('span');
+      span.textContent = `${prefix}-${i}`;
+      div.appendChild(img);
+      div.appendChild(span);
+      container.appendChild(div);
+    }
+  }
+
+  // 홈으로 돌아가기 함수
+  function goHome() {
+    history.replaceState(null, '', window.location.pathname);
+    updateUIForHome();
+    closeSidebar();
+  }
+
+  // UI를 홈 상태로 변경
+  function updateUIForHome() {
+    document.querySelectorAll('.gallery-section').forEach(s => s.style.display = 'none');
+    document.getElementById('default-message').style.display = 'flex';
+    homeLink.style.display = 'none';
+    headerTitle.style.cursor = 'default';
+    headerTitle.removeEventListener('click', showGalleryByHeader);
+  }
+
+  // 갤러리 보여주기
+  function showGallery(galleryId) {
+    document.querySelectorAll('.gallery-section').forEach(s => s.style.display = 'none');
+    document.getElementById('default-message').style.display = 'none';
+
+    const gallery = document.getElementById(galleryId);
+    if (!gallery) return;
+    gallery.style.display = 'block';
+    document.querySelector('.main-content').scrollTop = 0;
+    history.replaceState(null, '', '#' + galleryId);
+    homeLink.style.display = 'block';
+    headerTitle.style.cursor = 'pointer';
+    if(!headerTitle.onclickSet) {
+      headerTitle.addEventListener('click', showGalleryByHeader);
+      headerTitle.onclickSet = true; // 중복 등록 방지용 플래그
+    }
+    closeSidebar();
+  }
+
+  // 헤더 글씨 클릭 시 현재 보여주는 갤러리 해시값 얻어서 홈으로 돌아감
+  function showGalleryByHeader() {
+    goHome();
+  }
+
+  // headerTitle 클릭 핸들러 (초기 연결용)
+  function headerTitleClicked() {
+    // 홈 상태면 클릭 무시
+    if (headerTitle.style.cursor === 'default') return;
+    goHome();
+  }
+
+  // 사이드바 닫기 함수
+  function closeSidebar() {
+    menuToggle.checked = false;
+    sidebar.style.transition = 'right 0.5s ease';
+    sidebar.style.right = -sidebarWidth + 'px';
+    currentSidebarRight = -sidebarWidth;
+  }
+
+  // 터치 드래그로 사이드바 여닫기
+  // touchstart
+  document.addEventListener('touchstart', e => {
+    const isSidebarOpen = menuToggle.checked;
+    const clientX = e.touches[0].clientX;
+    const screenWidth = window.innerWidth;
+    if ((isSidebarOpen && clientX > screenWidth - sidebarWidth) || (!isSidebarOpen && clientX > screenWidth - 30)) {
+      isDragging = true;
+      touchStartX = clientX;
+      sidebar.style.transition = 'none';
+      currentSidebarRight = parseInt(getComputedStyle(sidebar).right);
+    }
+  });
+  // touchmove
+  document.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const touchCurrentX = e.touches[0].clientX;
+    const diffX = touchCurrentX - touchStartX;
+    let newRight = currentSidebarRight - diffX;
+    newRight = Math.min(0, newRight);
+    newRight = Math.max(-sidebarWidth, newRight);
+    sidebar.style.right = newRight + 'px';
+  });
+  // touchend
+  document.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    sidebar.style.transition = 'right 0.5s ease';
+    const currentRight = parseInt(sidebar.style.right);
+    if (currentRight > -sidebarWidth / 2) {
+      sidebar.style.right = '0';
+      menuToggle.checked = true;
+    } else {
+      sidebar.style.right = -sidebarWidth + 'px';
+      menuToggle.checked = false;
+    }
+  });
+
+  // 페이지 로드 시 초기 설정
+  document.addEventListener('DOMContentLoaded', () => {
+    sidebar.style.right = -sidebarWidth + 'px';
+    createImageGrid('lwh-grid', 'LWH', 31);
+    createImageGrid('byu-grid', 'BYU', 46);
+    createImageGrid('osw-grid', 'OSW', 5);
+
+    const hash = window.location.hash;
+    if (hash) {
+      const galleryId = hash.substring(1);
+      showGallery(galleryId);
+    } else {
+      updateUIForHome();
+    }
+  });
+
+  // 해시 변경 이벤트 처리
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash;
+    if (hash) {
+      const galleryId = hash.substring(1);
+      showGallery(galleryId);
+    } else {
+      updateUIForHome();
+      closeSidebar();
+    }
+  });
+
+  // 햄버거 메뉴 토글 시 사이드바 위치 동기화
+  menuToggle.addEventListener('change', () => {
+    sidebar.style.transition = 'right 0.5s ease';
+    if (menuToggle.checked) {
+      sidebar.style.right = '0';
+    } else {
+      sidebar.style.right = -sidebarWidth + 'px';
+    }
+  });
+</script>
+</body>
+</html>            display: inline-block; /* 텍스트 크기만큼만 영역 차지 */
             padding: 0 10px; /* 약간의 패딩으로 클릭 영역 확보 */
             box-sizing: border-box; /* 패딩이 너비에 포함되도록 */
         }
