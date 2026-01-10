@@ -1,40 +1,31 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>갤러리</title>
-    <style>
-        html, body {
-            height: 100%; /* HTML과 Body가 뷰포트의 전체 높이를 차지하도록 설정 */
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f8f8f8;
-            color: #333;
-            overflow: hidden; /* Body의 기본 스크롤을 막아서, 원하는 영역에서만 스크롤되도록 함 */
-        }
+<script>
+    function createGalleryItems(containerSelector, prefix, count) {
+        const container = document.querySelector(containerSelector);
+        for (let i = 1; i <= count; i++) {
+            const div = document.createElement('div');
+            div.className = 'image-placeholder';
 
-        body {
-            display: flex;
-            flex-direction: column; /* 헤더와 메인 콘텐츠를 세로로 배치 */
-        }
+            const img = document.createElement('img');
+            img.src = `${prefix}-${i}.png`;
+            img.alt = `${prefix}-${i}`;
+            div.appendChild(img);
 
-        /* 헤더 스타일 */
-        header {
-            background-color: #ffffff;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: relative;
-            flex-shrink: 0; /* 헤더가 줄어들지 않도록 고정 */
-        }
+            const span = document.createElement('span');
+            span.textContent = `${prefix}-${i}`;
+            div.appendChild(span);
 
-        h1 {
-            margin: 0;
-            color: #333;
-            cursor: pointer; /* 클릭 가능하다는 시각적인 표시 추가 */
-            display: inline-block; /* 터치 영역을 텍스트 크기만큼으로 제한 */
-            padding: 0 5px; /* 텍스트 주변에 약간의 패딩 추가 (선택 사항) */
+            container.appendChild(div);
+        }
+    }
+
+    // 페이지가 완전히 로드된 후 실행
+    document.addEventListener('DOMContentLoaded', () => {
+        // 각 갤러리 아이템을 DOM으로 생성
+        createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
+        createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
+        createGalleryItems('#osw-gallery .image-grid', 'OSW', 5);
+    });
+</script>            padding: 0 5px; /* 텍스트 주변에 약간의 패딩 추가 (선택 사항) */
         }
 
         /* 홈에서 갤러리 버튼 비활성화 스타일 */
