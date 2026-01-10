@@ -6,60 +6,50 @@
     <title>갤러리</title>
     <style>
         html, body {
-            height: 100%; /* HTML과 Body가 뷰포트의 전체 높이를 차지하도록 설정 */
+            height: 100%;
             margin: 0;
             font-family: Arial, sans-serif;
             background-color: #f8f8f8;
             color: #333;
-            overflow: hidden; /* Body의 기본 스크롤을 막아서, 원하는 영역에서만 스크롤되도록 함 */
+            overflow: hidden;
         }
-
         body {
             display: flex;
-            flex-direction: column; /* 헤더와 메인 콘텐츠를 세로로 배치 */
+            flex-direction: column;
         }
-
-        /* 헤더 스타일 */
         header {
             background-color: #ffffff;
             padding: 20px;
             text-align: center;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             position: relative;
-            flex-shrink: 0; /* 헤더가 줄어들지 않도록 고정 */
+            flex-shrink: 0;
         }
-
         h1 {
             margin: 0;
             color: #333;
-            cursor: pointer; /* 클릭 가능하다는 시각적인 표시 추가 */
-            display: inline-block; /* 터치 영역을 텍스트 크기만큼으로 제한 */
-            padding: 0 5px; /* 텍스트 주변에 약간의 패딩 추가 (선택 사항) */
+            cursor: pointer;
+            display: inline-block;
+            padding: 0 5px;
         }
-
-        /* 홈에서 갤러리 버튼 비활성화 스타일 */
         h1.home-active {
-            color: #aaa; /* 회색으로 표시 */
-            cursor: default; /* 기본 커서 */
-            pointer-events: none; /* 클릭 이벤트 방지 */
+            color: #aaa;
+            cursor: default;
+            pointer-events: none;
         }
-
-        /* 햄버거 메뉴 버튼 스타일 */
         .menu-toggle {
             display: none;
         }
-
         .hamburger-icon {
             display: block;
             width: 30px;
             height: 20px;
             position: absolute;
             top: 25px;
-            right: 20px; /* 오른쪽으로 이동 */
+            right: 20px;
             cursor: pointer;
             z-index: 1001;
         }
-
         .hamburger-icon span {
             display: block;
             width: 100%;
@@ -70,37 +60,31 @@
             left: 0;
             transition: all 0.3s ease;
         }
-
         .hamburger-icon span:nth-child(1) { top: 0; }
         .hamburger-icon span:nth-child(2) { top: 8px; }
         .hamburger-icon span:nth-child(3) { top: 16px; }
-
-        /* 햄버거 메뉴 활성화 시 아이콘 변경 */
         .menu-toggle:checked + .hamburger-icon span:nth-child(1) {
-            transform: translateY(8px) rotate(-45deg); /* 회전 방향 변경 */
+            transform: translateY(8px) rotate(-45deg);
         }
         .menu-toggle:checked + .hamburger-icon span:nth-child(2) {
             opacity: 0;
         }
         .menu-toggle:checked + .hamburger-icon span:nth-child(3) {
-            transform: translateY(-8px) rotate(45deg); /* 회전 방향 변경 */
+            transform: translateY(-8px) rotate(45deg);
         }
-
-        /* 사이드바 스타일 */
         .sidebar {
             height: 100%;
-            width: 250px; /* 최대 너비로 설정 */
+            width: 250px;
             position: fixed;
             top: 0;
-            right: -250px; /* 초기에는 오른쪽 밖으로 숨김 */
+            right: -250px;
             background-color: #222;
             overflow-x: hidden;
-            transition: right 0.5s ease; /* right 속성에 transition 적용 */
+            transition: right 0.5s ease;
             padding-top: 60px;
             z-index: 1000;
-            box-shadow: -2px 0 5px rgba(0,0,0,0.2); /* 그림자 위치 변경 */
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
         }
-
         .sidebar a {
             padding: 15px 25px;
             text-decoration: none;
@@ -109,71 +93,60 @@
             display: block;
             transition: 0.3s;
         }
-
         .sidebar a:hover {
             color: #fff;
             background-color: #575757;
         }
-
-        /* 햄버거 메뉴 활성화 시 사이드바 표시 */
         .menu-toggle:checked ~ .sidebar {
-            right: 0; /* 활성화 시 오른쪽에서 나타남 */
+            right: 0;
         }
-
-        /* 메인 콘텐츠 영역 */
         .main-content {
-            flex-grow: 1; /* 남은 공간을 모두 차지하도록 설정 */
-            overflow-y: auto; /* 메인 콘텐츠 영역에서만 스크롤이 발생하도록 함 */
+            flex-grow: 1;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* 콘텐츠를 위에서부터 시작하도록 변경 */
+            justify-content: flex-start;
             align-items: center;
-            padding: 20px 20px 20px 20px; /* 상단 패딩 추가 */
+            padding: 20px;
             text-align: center;
-            -webkit-overflow-scrolling: touch; /* iOS 부드러운 스크롤 */
+            -webkit-overflow-scrolling: touch;
         }
-
-        /* 갤러리 섹션 스타일 */
         .gallery-section {
-            display: none; /* 기본적으로 숨김 */
+            display: none;
             width: 100%;
             max-width: 1200px;
             margin-top: 0;
             padding-top: 0;
             padding-bottom: 20px;
         }
-
         .gallery-section h2 {
             text-align: center;
             margin-bottom: 30px;
             margin-top: 0;
         }
-
         .image-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 반응형 그리드 */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             padding: 0 20px;
             margin: 0 auto;
             max-width: 100%;
         }
-
         .image-placeholder {
             background-color: #e0e0e0;
             border: 1px solid #ccc;
-            height: 150px; /* 이미지 높이 */
+            height: 150px;
             display: flex;
-            flex-direction: column; /* 이미지와 텍스트를 세로로 정렬 */
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             color: #666;
-            font-size: 1em; /* 글씨 크기 조정 */
+            font-size: 1em;
             text-align: center;
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
-
         .image-placeholder img {
             width: 100%;
             height: calc(100% - 20px);
@@ -185,14 +158,11 @@
             color: #444;
             margin-top: 5px;
         }
-
-        /* 기본 메시지 */
         #default-message {
-            display: block;
+            display: flex;
             font-size: 2em;
             color: #555;
             flex-grow: 1;
-            display: flex;
             justify-content: center;
             align-items: center;
         }
@@ -207,12 +177,10 @@
     </label>
 
     <div class="sidebar" id="sidebar">
-        <!-- 홈으로 가는 버튼 (카테고리 진입 시에만 표시) -->
-        <a href="#" id="home-link" onclick="goHome(); return false;" style="display: none;">홈</a>
+        <!-- '홈' 링크 완전히 제거 -->
         <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
         <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
         <a href="#" onclick="showGallery('osw-gallery'); return false;">OSW</a>
-        <!-- 다른 카테고리들은 여기에 추가 예정 -->
     </div>
 
     <header>
@@ -220,38 +188,30 @@
     </header>
 
     <div class="main-content">
-        <!-- LWH 갤러리 섹션 -->
         <div id="lwh-gallery" class="gallery-section">
             <h2>LWH 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-
-        <!-- BYU 갤러리 섹션 -->
         <div id="byu-gallery" class="gallery-section">
             <h2>BYU 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-
-        <!-- OSW 갤러리 섹션 -->
         <div id="osw-gallery" class="gallery-section">
             <h2>OSW 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-
-        <!-- 기본 메시지 -->
         <p id="default-message">갤러리</p>
     </div>
 
     <script>
         const sidebar = document.getElementById('sidebar');
         const menuToggle = document.getElementById('menu-toggle');
-        const mainTitle = document.getElementById('main-title'); // 갤러리 h1 태그 참조
-        const sidebarWidth = 250; // 사이드바 너비
+        const mainTitle = document.getElementById('main-title');
+        const sidebarWidth = 250;
         let touchStartX = 0;
         let isDragging = false;
-        let currentSidebarRight = -sidebarWidth; // 초기 sidebar의 right 값
+        let currentSidebarRight = -sidebarWidth;
 
-        // 홈에서 갤러리 h1 버튼의 활성화/비활성화 상태를 업데이트하는 함수
         function updateMainTitleState() {
             if (window.location.hash === '') {
                 mainTitle.classList.add('home-active');
@@ -260,22 +220,15 @@
             }
         }
 
-        // 홈으로 돌아가는 함수
         function goHome() {
-            // 이미 홈 상태인 경우 클릭 방지
-            if (window.location.hash === '') {
-                return;
-            }
+            if (window.location.hash === '') return;
 
-            // URL 해시를 비워서 default-message를 보여주도록 함
-            history.replaceState(null, '', window.location.pathname + window.location.search); // 해시 제거하고 히스토리 스택 대체
-
-            document.getElementById('menu-toggle').checked = false; // 햄버거 메뉴 닫기
-            sidebar.style.right = -sidebarWidth + 'px'; // 사이드바 숨기기
-            sidebar.style.transition = 'right 0.5s ease'; // 애니메이션 다시 활성화
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            menuToggle.checked = false;
+            sidebar.style.right = -sidebarWidth + 'px';
+            sidebar.style.transition = 'right 0.5s ease';
             currentSidebarRight = -sidebarWidth;
 
-            // DOM 업데이트 (수동으로 home state 재적용)
             displayContentBasedOnHash();
             updateMainTitleState();
         }
@@ -290,22 +243,19 @@
             if (selectedGallery) {
                 selectedGallery.style.display = 'block';
                 document.querySelector('.main-content').scrollTop = 0;
-                history.replaceState(null, '', '#' + galleryId); // 해시 설정하고 히스토리 스택 대체
-                document.getElementById('home-link').style.display = 'block';
+                history.replaceState(null, '', '#' + galleryId);
             }
 
-            document.getElementById('menu-toggle').checked = false; // 햄버거 메뉴 닫기
-            sidebar.style.right = -sidebarWidth + 'px'; // 사이드바 숨기기
+            menuToggle.checked = false;
+            sidebar.style.right = -sidebarWidth + 'px';
             sidebar.style.transition = 'right 0.5s ease';
             currentSidebarRight = -sidebarWidth;
 
-            updateMainTitleState(); // 갤러리로 이동했으니 활성화
+            updateMainTitleState();
         }
 
-        // 해시 값에 따라 콘텐츠를 표시하는 함수 (초기 로드 및 hashchange 이벤트 핸들링용)
         function displayContentBasedOnHash() {
             const defaultMessage = document.getElementById('default-message');
-            const homeLink = document.getElementById('home-link');
             const hash = window.location.hash;
 
             if (hash) {
@@ -313,28 +263,24 @@
                 document.querySelectorAll('.gallery-section').forEach(section => {
                     section.style.display = 'none';
                 });
-                document.getElementById('default-message').style.display = 'none';
+                defaultMessage.style.display = 'none';
                 const selectedGallery = document.getElementById(galleryId);
                 if (selectedGallery) {
                     selectedGallery.style.display = 'block';
-                    homeLink.style.display = 'block';
                 }
             } else {
                 document.querySelectorAll('.gallery-section').forEach(section => {
                     section.style.display = 'none';
                 });
                 defaultMessage.style.display = 'flex';
-                homeLink.style.display = 'none';
             }
-            updateMainTitleState(); // 콘텐츠 표시 후 버튼 상태 업데이트
+            updateMainTitleState();
         }
 
-        // 터치 시작 이벤트 핸들러
         document.addEventListener('touchstart', (e) => {
             const isSidebarOpen = menuToggle.checked;
             const clientX = e.touches[0].clientX;
             const screenWidth = window.innerWidth;
-
             if ((isSidebarOpen && clientX > screenWidth - sidebarWidth) || (!isSidebarOpen && clientX > screenWidth - 30)) {
                 isDragging = true;
                 touchStartX = clientX;
@@ -343,29 +289,21 @@
             }
         });
 
-        // 터치 이동 이벤트 핸들러
         document.addEventListener('touchmove', (e) => {
             if (!isDragging) return;
-
             const touchCurrentX = e.touches[0].clientX;
             const diffX = touchCurrentX - touchStartX;
-
             let newRight = currentSidebarRight - diffX;
-
             newRight = Math.min(0, newRight);
             newRight = Math.max(-sidebarWidth, newRight);
-
             sidebar.style.right = newRight + 'px';
         });
 
-        // 터치 끝 이벤트 핸들러
-        document.addEventListener('touchend', (e) => {
+        document.addEventListener('touchend', () => {
             if (!isDragging) return;
             isDragging = false;
             sidebar.style.transition = 'right 0.5s ease';
-
             const currentRight = parseInt(sidebar.style.right);
-
             if (currentRight > -sidebarWidth / 2) {
                 sidebar.style.right = '0';
                 menuToggle.checked = true;
@@ -375,11 +313,9 @@
             }
         });
 
-        // 갤러리 아이템 생성 함수
         function createGalleryItems(containerSelector, prefix, count) {
             const container = document.querySelector(containerSelector);
             if (!container) return;
-            // 중복 생성 방지 위해 기존 내부 초기화
             container.innerHTML = '';
             for (let i = 1; i <= count; i++) {
                 const div = document.createElement('div');
@@ -398,26 +334,20 @@
             }
         }
 
-        // 페이지 로드 시 실행되는 함수
         document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.right = -sidebarWidth + 'px';
-
-            // 갤러리 이미지 초기화(한 번만)
             createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
             createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
             createGalleryItems('#osw-gallery .image-grid', 'OSW', 5);
-
             displayContentBasedOnHash();
         });
 
-        // 해시 변경 시 처리
         window.addEventListener('hashchange', () => {
             displayContentBasedOnHash();
             menuToggle.checked = false;
             sidebar.style.right = -sidebarWidth + 'px';
         });
 
-        // 햄버거 토글 버튼 클릭 시 사이드바 상태 동기화
         menuToggle.addEventListener('change', () => {
             sidebar.style.transition = 'right 0.5s ease';
             if (menuToggle.checked) {
