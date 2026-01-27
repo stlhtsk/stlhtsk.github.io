@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>갤러리</title>
+    <link rel="icon" href="파비콘.png" type="image/png"> <!-- 파비콘 추가 -->
     <style>
         html, body {
             height: 100%;
@@ -158,13 +159,20 @@
             color: #444;
             margin-top: 5px;
         }
+        /* default-message 스타일에 flex-direction: column 추가 */
         #default-message {
             display: flex;
+            flex-direction: column; /* 추가 */
             font-size: 2em;
             color: #555;
             flex-grow: 1;
             justify-content: center;
             align-items: center;
+        }
+        #default-message img { /* main_img.png 스타일 */
+            max-width: 80%; /* 이미지 크기 조정 */
+            height: auto;
+            margin-bottom: 20px; /* 이미지와 텍스트 사이 간격 */
         }
     </style>
 </head>
@@ -200,7 +208,11 @@
             <h2>OSW 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-        <p id="default-message">갤러리</p>
+        <!-- main_img.png 추가 및 텍스트 포함 -->
+        <div id="default-message">
+            <img src="main_img.png" alt="메인 이미지">
+            <span>갤러리</span>
+        </div>
     </div>
 
     <script>
@@ -272,7 +284,7 @@
                 document.querySelectorAll('.gallery-section').forEach(section => {
                     section.style.display = 'none';
                 });
-                defaultMessage.style.display = 'flex';
+                defaultMessage.style.display = 'flex'; /* flex로 변경 (img와 span을 포함) */
             }
             updateMainTitleState();
         }
