@@ -169,10 +169,24 @@
             justify-content: center;
             align-items: center;
         }
-        #default-message img { /* main_img.png 스타일 */
+        #default-message img { /* main_img.png 스타일 및 애니메이션 추가 */
             max-width: 80%; /* 이미지 크기 조정 */
             height: auto;
             margin-bottom: 20px; /* 이미지와 텍스트 사이 간격 */
+            animation: pulse-grow 0.8s ease-in-out infinite alternate; /* 애니메이션 적용 */
+        }
+
+        /* 이미지 작아졌다 커지는 애니메이션 정의 */
+        @keyframes pulse-grow {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(0.9); /* 0.9배로 작아짐 */
+            }
+            100% {
+                transform: scale(1);
+            }
         }
     </style>
 </head>
