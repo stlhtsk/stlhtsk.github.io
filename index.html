@@ -162,27 +162,25 @@
         /* default-message 스타일에 flex-direction: column 추가 */
         #default-message {
             display: flex;
-            flex-direction: column; /* 추가 */
+            flex-direction: column;
             font-size: 2em;
             color: #555;
             flex-grow: 1;
             justify-content: center;
             align-items: center;
         }
-        #default-message img { /* main_img.png 스타일 및 애니메이션 추가 */
-            max-width: 80%; /* 이미지 크기 조정 */
+        #default-message img {
+            max-width: 80%;
             height: auto;
-            margin-bottom: 20px; /* 이미지와 텍스트 사이 간격 */
-            animation: pulse-grow 0.8s ease-in-out infinite alternate; /* 애니메이션 적용 */
+            margin-bottom: 20px;
+            animation: pulse-grow 0.8s ease-in-out infinite alternate;
         }
-
-        /* 이미지 작아졌다 커지는 애니메이션 정의 */
         @keyframes pulse-grow {
             0% {
                 transform: scale(1);
             }
             50% {
-                transform: scale(0.9); /* 0.9배로 작아짐 */
+                transform: scale(0.9);
             }
             100% {
                 transform: scale(1);
@@ -203,6 +201,7 @@
         <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
         <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
         <a href="#" onclick="showGallery('osw-gallery'); return false;">OSW</a>
+        <a href="#" onclick="showGallery('dct-gallery'); return false;">DCT</a> <!-- DCT 추가 -->
     </div>
 
     <header>
@@ -222,7 +221,10 @@
             <h2>OSW 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-        <!-- main_img.png 추가 및 텍스트 포함 -->
+        <div id="dct-gallery" class="gallery-section"> <!-- DCT 갤러리 추가 -->
+            <h2>DCT 갤러리</h2>
+            <div class="image-grid"></div>
+        </div>
         <div id="default-message">
             <img src="main_img.png" alt="메인 이미지">
             <span>갤러리</span>
@@ -298,7 +300,7 @@
                 document.querySelectorAll('.gallery-section').forEach(section => {
                     section.style.display = 'none';
                 });
-                defaultMessage.style.display = 'flex'; /* flex로 변경 (img와 span을 포함) */
+                defaultMessage.style.display = 'flex';
             }
             updateMainTitleState();
         }
@@ -365,6 +367,7 @@
             createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
             createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
             createGalleryItems('#osw-gallery .image-grid', 'OSW', 24);
+            createGalleryItems('#dct-gallery .image-grid', 'DCT', 23); // DCT 이미지 박스 추가
             displayContentBasedOnHash();
         });
 
