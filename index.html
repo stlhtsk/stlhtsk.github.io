@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>갤러리</title>
-    <link rel="icon" href="파비콘.png" type="image/png"> <!-- 파비콘 추가 -->
+    <link rel="icon" href="파비콘.png" type="image/png" />
     <style>
         html, body {
             height: 100%;
@@ -22,7 +22,7 @@
             background-color: #ffffff;
             padding: 20px;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             position: relative;
             flex-shrink: 0;
         }
@@ -86,17 +86,27 @@
             z-index: 1000;
             box-shadow: -2px 0 5px rgba(0,0,0,0.2);
         }
-        .sidebar a {
+        .sidebar a.sidebar-link {
             padding: 15px 25px;
             text-decoration: none;
             font-size: 20px;
             color: #f1f1f1;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* 썸네일과 텍스트 사이 간격 */
             transition: 0.3s;
         }
-        .sidebar a:hover {
+        .sidebar a.sidebar-link:hover {
             color: #fff;
             background-color: #575757;
+        }
+        .sidebar a.sidebar-link .thumbnail {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: #444;
+            flex-shrink: 0;
         }
         .menu-toggle:checked ~ .sidebar {
             right: 0;
@@ -159,7 +169,6 @@
             color: #444;
             margin-top: 5px;
         }
-        /* default-message 스타일에 flex-direction: column 추가 */
         #default-message {
             display: flex;
             flex-direction: column;
@@ -197,11 +206,27 @@
     </label>
 
     <div class="sidebar" id="sidebar">
-        <!-- '홈' 링크 완전히 제거 -->
-        <a href="#" onclick="showGallery('lwh-gallery'); return false;">LWH</a>
-        <a href="#" onclick="showGallery('byu-gallery'); return false;">BYU</a>
-        <a href="#" onclick="showGallery('osw-gallery'); return false;">OSW</a>
-        <a href="#" onclick="showGallery('dct-gallery'); return false;">DCT</a> <!-- DCT 추가 -->
+        <!-- 각 카테고리 메뉴에 썸네일 이미지 포함 -->
+        <a href="#" onclick="showGallery('lwh-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="LWH 썸네일" />
+            LWH
+        </a>
+        <a href="#" onclick="showGallery('byu-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="BYU 썸네일" />
+            BYU
+        </a>
+        <a href="#" onclick="showGallery('osw-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="OSW 썸네일" />
+            OSW
+        </a>
+        <a href="#" onclick="showGallery('dct-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="DCT 썸네일" />
+            DCT
+        </a>
+        <a href="#" onclick="showGallery('cew-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="CEW 썸네일" />
+            CEW
+        </a>
     </div>
 
     <header>
@@ -221,12 +246,16 @@
             <h2>OSW 갤러리</h2>
             <div class="image-grid"></div>
         </div>
-        <div id="dct-gallery" class="gallery-section"> <!-- DCT 갤러리 추가 -->
+        <div id="dct-gallery" class="gallery-section">
             <h2>DCT 갤러리</h2>
             <div class="image-grid"></div>
         </div>
+        <div id="cew-gallery" class="gallery-section">
+            <h2>CEW 갤러리</h2>
+            <div class="image-grid"></div>
+        </div>
         <div id="default-message">
-            <img src="main_img.png" alt="메인 이미지">
+            <img src="main_img.png" alt="메인 이미지" />
             <span>갤러리</span>
         </div>
     </div>
@@ -280,6 +309,8 @@
             currentSidebarRight = -sidebarWidth;
 
             updateMainTitleState();
+
+            updateSidebarThumbnails(); // 썸네일 갱신
         }
 
         function displayContentBasedOnHash() {
@@ -362,12 +393,34 @@
             }
         }
 
+        // 각 메뉴 링크의 썸네일을 갤러리 첫 이미지로 설정
+        function updateSidebarThumbnails() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => {
+                const text = link.textContent.trim();
+                // CEW, LWH 등 카테고리 명은 링크 텍스트 그대로, 갤러리 id는 소문자 + "-gallery"
+                const galleryId = text.toLowerCase() + '-gallery';
+                const firstImg = document.querySelector(`#${galleryId} .image-grid img`);
+                const thumbnail = link.querySelector('.thumbnail');
+                if (firstImg && thumbnail) {
+                    thumbnail.src = firstImg.src;
+                    thumbnail.alt = `${text} 썸네일`;
+                } else if (thumbnail) {
+                    thumbnail.src = '';
+                    thumbnail.alt = '';
+                }
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.right = -sidebarWidth + 'px';
             createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
             createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
             createGalleryItems('#osw-gallery .image-grid', 'OSW', 24);
-            createGalleryItems('#dct-gallery .image-grid', 'DCT', 23); // DCT 이미지 박스 추가
+            createGalleryItems('#dct-gallery .image-grid', 'DCT', 23);
+            createGalleryItems('#cew-gallery .image-grid', 'CEW', 5); // CEW 5개 이미지 생성
+
+            updateSidebarThumbnails();
             displayContentBasedOnHash();
         });
 
