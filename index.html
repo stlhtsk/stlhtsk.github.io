@@ -93,7 +93,7 @@
             color: #f1f1f1;
             display: flex;
             align-items: center;
-            gap: 10px; /* 썸네일과 텍스트 사이 간격 */
+            gap: 10px;
             transition: 0.3s;
         }
         .sidebar a.sidebar-link:hover {
@@ -185,15 +185,9 @@
             animation: pulse-grow 0.8s ease-in-out infinite alternate;
         }
         @keyframes pulse-grow {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(0.9);
-            }
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+            100% { transform: scale(1); }
         }
     </style>
 </head>
@@ -206,7 +200,10 @@
     </label>
 
     <div class="sidebar" id="sidebar">
-        <!-- 각 카테고리 메뉴에 썸네일 이미지 포함 -->
+        <a href="#" onclick="showGallery('sjm-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="SJM 썸네일" />
+            SJM
+        </a>
         <a href="#" onclick="showGallery('lwh-gallery'); return false;" class="sidebar-link">
             <img class="thumbnail" alt="LWH 썸네일" />
             LWH
@@ -234,6 +231,10 @@
     </header>
 
     <div class="main-content">
+        <div id="sjm-gallery" class="gallery-section">
+            <h2>SJM 갤러리</h2>
+            <div class="image-grid"></div>
+        </div>
         <div id="lwh-gallery" class="gallery-section">
             <h2>LWH 갤러리</h2>
             <div class="image-grid"></div>
@@ -279,13 +280,11 @@
 
         function goHome() {
             if (window.location.hash === '') return;
-
             history.replaceState(null, '', window.location.pathname + window.location.search);
             menuToggle.checked = false;
             sidebar.style.right = -sidebarWidth + 'px';
             sidebar.style.transition = 'right 0.5s ease';
             currentSidebarRight = -sidebarWidth;
-
             displayContentBasedOnHash();
             updateMainTitleState();
         }
@@ -307,10 +306,8 @@
             sidebar.style.right = -sidebarWidth + 'px';
             sidebar.style.transition = 'right 0.5s ease';
             currentSidebarRight = -sidebarWidth;
-
             updateMainTitleState();
-
-            updateSidebarThumbnails(); // 썸네일 갱신
+            updateSidebarThumbnails();
         }
 
         function displayContentBasedOnHash() {
@@ -336,42 +333,6 @@
             updateMainTitleState();
         }
 
-        document.addEventListener('touchstart', (e) => {
-            const isSidebarOpen = menuToggle.checked;
-            const clientX = e.touches[0].clientX;
-            const screenWidth = window.innerWidth;
-            if ((isSidebarOpen && clientX > screenWidth - sidebarWidth) || (!isSidebarOpen && clientX > screenWidth - 30)) {
-                isDragging = true;
-                touchStartX = clientX;
-                sidebar.style.transition = 'none';
-                currentSidebarRight = parseInt(getComputedStyle(sidebar).right);
-            }
-        });
-
-        document.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            const touchCurrentX = e.touches[0].clientX;
-            const diffX = touchCurrentX - touchStartX;
-            let newRight = currentSidebarRight - diffX;
-            newRight = Math.min(0, newRight);
-            newRight = Math.max(-sidebarWidth, newRight);
-            sidebar.style.right = newRight + 'px';
-        });
-
-        document.addEventListener('touchend', () => {
-            if (!isDragging) return;
-            isDragging = false;
-            sidebar.style.transition = 'right 0.5s ease';
-            const currentRight = parseInt(sidebar.style.right);
-            if (currentRight > -sidebarWidth / 2) {
-                sidebar.style.right = '0';
-                menuToggle.checked = true;
-            } else {
-                sidebar.style.right = -sidebarWidth + 'px';
-                menuToggle.checked = false;
-            }
-        });
-
         function createGalleryItems(containerSelector, prefix, count) {
             const container = document.querySelector(containerSelector);
             if (!container) return;
@@ -379,46 +340,41 @@
             for (let i = 1; i <= count; i++) {
                 const div = document.createElement('div');
                 div.className = 'image-placeholder';
-
                 const img = document.createElement('img');
                 img.src = `${prefix}-${i}.png`;
                 img.alt = `${prefix}-${i}`;
                 div.appendChild(img);
-
                 const span = document.createElement('span');
                 span.textContent = `${prefix}-${i}`;
                 div.appendChild(span);
-
                 container.appendChild(div);
             }
         }
 
-        // 각 메뉴 링크의 썸네일을 갤러리 첫 이미지로 설정
         function updateSidebarThumbnails() {
             const sidebarLinks = document.querySelectorAll('.sidebar-link');
             sidebarLinks.forEach(link => {
                 const text = link.textContent.trim();
-                // CEW, LWH 등 카테고리 명은 링크 텍스트 그대로, 갤러리 id는 소문자 + "-gallery"
                 const galleryId = text.toLowerCase() + '-gallery';
                 const firstImg = document.querySelector(`#${galleryId} .image-grid img`);
                 const thumbnail = link.querySelector('.thumbnail');
                 if (firstImg && thumbnail) {
                     thumbnail.src = firstImg.src;
                     thumbnail.alt = `${text} 썸네일`;
-                } else if (thumbnail) {
-                    thumbnail.src = '';
-                    thumbnail.alt = '';
                 }
             });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.right = -sidebarWidth + 'px';
+            
+            // SJM 5개 이미지 박스 추가
+            createGalleryItems('#sjm-gallery .image-grid', 'SJM', 5);
             createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
             createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
             createGalleryItems('#osw-gallery .image-grid', 'OSW', 24);
             createGalleryItems('#dct-gallery .image-grid', 'DCT', 23);
-            createGalleryItems('#cew-gallery .image-grid', 'CEW', 5); // CEW 5개 이미지 생성
+            createGalleryItems('#cew-gallery .image-grid', 'CEW', 5);
 
             updateSidebarThumbnails();
             displayContentBasedOnHash();
