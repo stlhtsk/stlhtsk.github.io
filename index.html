@@ -200,10 +200,6 @@
     </label>
 
     <div class="sidebar" id="sidebar">
-        <a href="#" onclick="showGallery('sjm-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="SJM 썸네일" />
-            SJM
-        </a>
         <a href="#" onclick="showGallery('lwh-gallery'); return false;" class="sidebar-link">
             <img class="thumbnail" alt="LWH 썸네일" />
             LWH
@@ -224,6 +220,10 @@
             <img class="thumbnail" alt="CEW 썸네일" />
             CEW
         </a>
+        <a href="#" onclick="showGallery('sjm-gallery'); return false;" class="sidebar-link">
+            <img class="thumbnail" alt="SJM 썸네일" />
+            SJM
+        </a>
     </div>
 
     <header>
@@ -231,10 +231,6 @@
     </header>
 
     <div class="main-content">
-        <div id="sjm-gallery" class="gallery-section">
-            <h2>SJM 갤러리</h2>
-            <div class="image-grid"></div>
-        </div>
         <div id="lwh-gallery" class="gallery-section">
             <h2>LWH 갤러리</h2>
             <div class="image-grid"></div>
@@ -255,6 +251,11 @@
             <h2>CEW 갤러리</h2>
             <div class="image-grid"></div>
         </div>
+        <div id="sjm-gallery" class="gallery-section">
+            <h2>SJM 갤러리</h2>
+            <div class="image-grid"></div>
+        </div>
+        
         <div id="default-message">
             <img src="main_img.png" alt="메인 이미지" />
             <span>갤러리</span>
@@ -368,13 +369,13 @@
         document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.right = -sidebarWidth + 'px';
             
-            // SJM 5개 이미지 박스 추가
-            createGalleryItems('#sjm-gallery .image-grid', 'SJM', 5);
+            // 이미지 박스 생성
             createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
             createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
             createGalleryItems('#osw-gallery .image-grid', 'OSW', 24);
             createGalleryItems('#dct-gallery .image-grid', 'DCT', 23);
             createGalleryItems('#cew-gallery .image-grid', 'CEW', 5);
+            createGalleryItems('#sjm-gallery .image-grid', 'SJM', 5); // SJM 5개 박스 생성
 
             updateSidebarThumbnails();
             displayContentBasedOnHash();
