@@ -6,7 +6,7 @@
     <title>캐챗 소설 플랫폼 (베타)</title>
     <link rel="icon" href="파비콘.png" type="image/png" />
     <style>
-        /* 기본 레이아웃 초기화 및 고정 */
+        /* 기본 레이아웃 및 모바일 최적화 (최대 480px) */
         html, body {
             height: 100%;
             margin: 0;
@@ -18,17 +18,30 @@
         body {
             display: flex;
             flex-direction: column;
+            align-items: center; /* PC에서 볼 때 중앙 정렬 */
         }
 
-        /* [상단 헤더] 구글 배너 광고가 들어갈 자리 */
+        /* 전체 컨테이너를 모바일 가로 맥스값으로 제한 */
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* 성은 님이 말씀하신 반응형 모바일 맥스 기준 */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* [상단 헤더] 구글 배너 광고 자리 */
         .ad-header {
             width: 100%;
-            height: 80px;
+            height: 60px;
             background-color: #e1e1e1;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 13px;
+            font-size: 11px;
             color: #666;
             border-bottom: 1px solid #ddd;
             flex-shrink: 0;
@@ -36,41 +49,36 @@
 
         header {
             background-color: #ffffff;
-            padding: 15px;
+            padding: 12px;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #f0f0f0;
             position: relative;
             flex-shrink: 0;
         }
         header h1 {
             margin: 0;
-            font-size: 20px;
+            font-size: 18px;
             color: #111;
             cursor: pointer;
             display: inline-block;
         }
-        header h1.home-active {
-            color: #111;
-            cursor: default;
-            pointer-events: none;
-        }
 
-        /* 사이드바 메뉴 토글 버튼 (햄버거) */
+        /* 햄버거 메뉴 */
         .menu-toggle { display: none; }
         .hamburger-icon {
             display: block;
-            width: 30px;
-            height: 20px;
+            width: 24px;
+            height: 16px;
             position: absolute;
-            top: 18px;
-            right: 20px;
+            top: 16px;
+            right: 15px;
             cursor: pointer;
             z-index: 1001;
         }
         .hamburger-icon span {
             display: block;
             width: 100%;
-            height: 3px;
+            height: 2.5px;
             background-color: #333;
             border-radius: 3px;
             position: absolute;
@@ -78,211 +86,280 @@
             transition: all 0.3s ease;
         }
         .hamburger-icon span:nth-child(1) { top: 0; }
-        .hamburger-icon span:nth-child(2) { top: 8px; }
-        .hamburger-icon span:nth-child(3) { top: 16px; }
+        .hamburger-icon span:nth-child(2) { top: 6px; }
+        .hamburger-icon span:nth-child(3) { top: 12px; }
         
-        .menu-toggle:checked + .hamburger-icon span:nth-child(1) { transform: translateY(8px) rotate(-45deg); }
+        .menu-toggle:checked + .hamburger-icon span:nth-child(1) { transform: translateY(6px) rotate(-45deg); }
         .menu-toggle:checked + .hamburger-icon span:nth-child(2) { opacity: 0; }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-8px) rotate(45deg); }
+        .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-6px) rotate(45deg); }
 
-        /* 사이드바 스타일 (우측 슬라이드) */
+        /* 사이드바 (앱 컨테이너 안에서만 돌도록 제한) */
         .sidebar {
             height: 100%;
-            width: 250px;
-            position: fixed;
+            width: 200px;
+            position: absolute;
             top: 0;
-            right: -250px;
+            right: -200px;
             background-color: #222;
             overflow-x: hidden;
-            transition: right 0.5s ease;
-            padding-top: 60px;
+            transition: right 0.4s ease;
+            padding-top: 50px;
             z-index: 1000;
-            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
         }
         .sidebar a.sidebar-link {
-            padding: 15px 25px;
+            padding: 12px 20px;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 14px;
             color: #f1f1f1;
             display: block;
-            transition: 0.3s;
             border-bottom: 1px solid #333;
-        }
-        .sidebar a.sidebar-link:hover {
-            color: #fff;
-            background-color: #444;
         }
         .menu-toggle:checked ~ .sidebar { right: 0; }
 
-        /* 메인 콘텐츠 영역 (스크롤 가능) */
+        /* 메인 콘텐츠 영역 */
         .main-content {
             flex-grow: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            padding: 20px;
+            padding: 15px 0;
             -webkit-overflow-scrolling: touch;
         }
 
-        /* 메인 홈 화면 */
         #default-message {
             display: flex;
             flex-direction: column;
             width: 100%;
-            max-width: 600px;
-            margin-top: 10px;
         }
 
-        /* 📺 보상형 광고 안내 영역 */
+        /* 📺 무료 충전소 */
         .reward-info {
             background: #eef2ff;
             border: 1px solid #e0e7ff;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
             text-align: center;
-            font-size: 13px;
+            font-size: 12px;
             color: #4f46e5;
-            margin-bottom: 25px;
+            margin: 0 15px 20px 15px;
             line-height: 1.4;
         }
 
-        /* 캐릭터 리스트 피드 */
-        .character-list {
+        /* 섹션 타이틀 */
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            padding: 0 15px;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        /* ⭐ 핵심: 가로 스크롤 컨테이너 */
+        .horizontal-scroll-wrapper {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 0 15px 20px 15px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* 스크롤바 숨기기 */
+        .horizontal-scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 1:1 유튜브/블로그 하이브리드 캐릭터 카드 */
+        .character-card {
+            flex: 0 0 160px; /* 카드 가로 너비 고정 */
+            scroll-snap-align: start;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+        }
+
+        /* 1:1 정사각형 이미지 박스 */
+        .img-box {
+            width: 160px;
+            height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #eaeaea;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .img-box img {
             width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        /* 캐릭터 블로그/유튜브 스타일 피드 카드 */
-        .character-card {
-            background: #fff;
-            border: 1px solid #eaeaea;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: left;
-            cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+        /* 캐릭터 이름 및 한줄 요약 */
+        .char-info-box {
+            margin-top: 8px;
+            padding: 0 2px;
         }
-        .character-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-        .tag {
-            display: inline-block;
-            background: #f0f0f0;
-            color: #555;
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 4px;
-            margin-bottom: 10px;
+        .char-name {
+            font-size: 14px;
             font-weight: bold;
+            color: #222;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .char-name { font-size: 18px; font-weight: bold; color: #111; margin-bottom: 6px; }
-        .char-intro { font-size: 13px; color: #666; line-height: 1.5; }
+        .char-intro {
+            font-size: 11px;
+            color: #777;
+            line-height: 1.3;
+            height: 2.6em; /* 두 줄 제한 */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
 
-        /* 스테이지 분리: 대화방 화면 (초기엔 숨김) */
+        /* 🪶 날개 모양 태그 스타일 */
+        .tag-wings {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .wing-tag {
+            background: #f1f3f5;
+            color: #495057;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px; /* 둥근 날개 모양 */
+            font-weight: 500;
+        }
+
+        /* 대화방 화면 스테이지 */
         .gallery-section {
             display: none;
-            width: 100%;
-            max-width: 600px;
+            padding: 15px;
         }
         .chat-box {
-            background: #fff;
-            border: 1px solid #eaeaea;
-            border-radius: 8px;
-            min-height: 300px;
+            background: #f1f3f5;
+            border-radius: 12px;
+            min-height: 250px;
             padding: 15px;
             margin-top: 15px;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.6;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
 
-    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
-    <label for="menu-toggle" class="hamburger-icon">
-        <span></span>
-        <span></span>
-        <span></span>
-    </label>
+    <!-- 모바일 크기로 제한된 앱 컨테이너 -->
+    <div class="app-container">
 
-    <!-- 사이드바 내비게이션 -->
-    <div class="sidebar" id="sidebar">
-        <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 냉미남 오피스물</a>
-        <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 새로운 세계관</a>
-    </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+        <label for="menu-toggle" class="hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
 
-    <!-- 상단 고정 헤더형 광고 배너 -->
-    <div class="ad-header">
-        여기에 구글 배너 광고가 게재됩니다 (헤더형 광고 배너)
-    </div>
+        <!-- 사이드바 -->
+        <div class="sidebar" id="sidebar">
+            <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 오피스물</a>
+            <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 판타지물</a>
+        </div>
 
-    <header>
-        <h1 id="main-title" onclick="goHome()">캐챗 베타</h1>
-    </header>
+        <!-- 상단 고정 광고 배너 -->
+        <div class="ad-header">
+            여기에 구글 배너 광고가 게재됩니다 (헤더형 광고)
+        </div>
 
-    <div class="main-content">
-        
-        <!-- [HOME] 기본 메인 화면 스테이지 -->
-        <div id="default-message">
-            <!-- 보상형 광고 안내 띠 -->
-            <div class="reward-info">
-                📺 <strong>30초 무료 충전소</strong><br>
-                오늘 남은 광고 시청 한도: 20/20회 (보상형 광고 연동 영역)
-            </div>
+        <header>
+            <h1 id="main-title" onclick="goHome()">캐챗 베타</h1>
+        </header>
 
-            <!-- 캐릭터 카드 피드 -->
-            <div class="character-list">
-                <div class="character-card" onclick="showGallery('office-gallery')">
-                    <span class="tag">#오피스 로맨스 #까칠남 #팀장님</span>
-                    <div class="char-name">한도윤 팀장 (29)</div>
-                    <div class="char-intro">"김 대리, 오늘 제출한 기획서 말이야. 내 방으로 좀 오지? 단둘이 할 얘기가 있어서." 공과 사가 철저한 무결점 냉미남 팀장. 하지만 왜 나한테만 시선이 머무는 걸까?</div>
+        <div class="main-content">
+            
+            <!-- [HOME] 메인 화면 스테이지 -->
+            <div id="default-message">
+                <!-- 보상형 광고 안내 -->
+                <div class="reward-info">
+                    📺 <strong>30초 무료 충전소</strong> (보상형 광고 영역)
                 </div>
 
-                <div class="character-card" onclick="showGallery('fantasy-gallery')">
-                    <span class="tag">#이세계 #다크판타지 #군인 #제복</span>
-                    <div class="char-name">에이든 (24)</div>
-                    <div class="char-intro">빛이 사라지고 소리만이 영혼을 증명하는 세계 '아스카르'. 연노란색 제복을 입은 그가 나를 보며 칼을 거두었다. "너, 이 세계의 사람이 아니군."</div>
+                <!-- 섹션 1: 인기 급상승 캐릭터 (가로 스크롤) -->
+                <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
+                <div class="horizontal-scroll-wrapper">
+                    
+                    <!-- 카드 1 (기존 LWH-3.png 예시 연동) -->
+                    <div class="character-card" onclick="showGallery('office-gallery')">
+                        <div class="img-box">
+                            <img src="LWH-3.png" alt="한도윤" onerror="this.src='https://via.placeholder.com/160?text=LWH-3'">
+                        </div>
+                        <div class="char-info-box">
+                            <div class="char-name">한도윤 팀장 (29)</div>
+                            <div class="char-intro">"김 대리, 내 방으로 좀 오지? 단둘이 할 얘기가 있어서."</div>
+                            <div class="tag-wings">
+                                <span class="wing-tag">#오피스</span>
+                                <span class="wing-tag">#까칠남</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 카드 2 (기존 LWH-7.png 예시 연동) -->
+                    <div class="character-card" onclick="showGallery('fantasy-gallery')">
+                        <div class="img-box">
+                            <img src="LWH-7.png" alt="에이든" onerror="this.src='https://via.placeholder.com/160?text=LWH-7'">
+                        </div>
+                        <div class="char-info-box">
+                            <div class="char-name">에이든 (24)</div>
+                            <div class="char-intro">"너, 이 세계의 사람이 아니군. 칼을 거둘 테니 정체를 밝혀라."</div>
+                            <div class="tag-wings">
+                                <span class="wing-tag">#판타지</span>
+                                <span class="wing-tag">#군인제복</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 카드 3 (기존 LWH-12.png 예시 연동) -->
+                    <div class="character-card" onclick="showGallery('office-gallery')">
+                        <div class="img-box">
+                            <img src="LWH-12.png" alt="서진우" onerror="this.src='https://via.placeholder.com/160?text=LWH-12'">
+                        </div>
+                        <div class="char-info-box">
+                            <div class="char-name">연하남 서진우 (22)</div>
+                            <div class="char-intro">"누나, 왜 자꾸 동생 취급해요? 나 이제 애 할래, 남친 할래?"</div>
+                            <div class="tag-wings">
+                                <span class="wing-tag">#직진연하</span>
+                                <span class="wing-tag">#댕댕남</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
 
-        <!-- [STAGE 1] 냉미남 오피스물 대화방 -->
-        <div id="office-gallery" class="gallery-section">
-            <h2>한도윤 팀장 대화방</h2>
-            <div class="chat-box">
-                (여기에 실시간 구글 제미나이 API 연동 채팅창이 구현될 예정입니다. 대화당 약 600토큰 기준)
+            <!-- [STAGE 1] 대화방 -->
+            <div id="office-gallery" class="gallery-section">
+                <h2>한도윤 팀장 대화방</h2>
+                <div class="chat-box">
+                    (채팅 UI가 여기에 구현될 예정입니다.)
+                </div>
             </div>
-        </div>
 
-        <!-- [STAGE 2] 새로운 세계관 대화방 -->
-        <div id="fantasy-gallery" class="gallery-section">
-            <h2>에이든 대화방</h2>
-            <div class="chat-box">
-                (여기에 실시간 구글 제미나이 API 연동 채팅창이 구현될 예정입니다. 대화당 약 600토큰 기준)
+            <!-- [STAGE 2] 대화방 -->
+            <div id="fantasy-gallery" class="gallery-section">
+                <h2>에이든 대화방</h2>
+                <div class="chat-box">
+                    (채팅 UI가 여기에 구현될 예정입니다.)
+                </div>
             </div>
+            
         </div>
-        
     </div>
 
     <script>
         const sidebar = document.getElementById('sidebar');
         const menuToggle = document.getElementById('menu-toggle');
         const mainTitle = document.getElementById('main-title');
-        const sidebarWidth = 250;
-
-        function updateMainTitleState() {
-            if (window.location.hash === '') {
-                mainTitle.classList.add('home-active');
-            } else {
-                mainTitle.classList.remove('home-active');
-            }
-        }
 
         function goHome() {
             if (window.location.hash === '') return;
@@ -292,9 +369,7 @@
         }
 
         function showGallery(galleryId) {
-            document.querySelectorAll('.gallery-section').forEach(section => {
-                section.style.display = 'none';
-            });
+            document.querySelectorAll('.gallery-section').forEach(section => section.style.display = 'none');
             document.getElementById('default-message').style.display = 'none';
 
             const selectedGallery = document.getElementById(galleryId);
@@ -303,55 +378,35 @@
                 document.querySelector('.main-content').scrollTop = 0;
                 history.replaceState(null, '', '#' + galleryId);
             }
-
             closeSidebar();
-            updateMainTitleState();
         }
 
         function closeSidebar() {
             menuToggle.checked = false;
-            sidebar.style.right = -sidebarWidth + 'px';
-            sidebar.style.transition = 'right 0.5s ease';
+            sidebar.style.right = '-200px';
         }
 
         function displayContentBasedOnHash() {
             const defaultMessage = document.getElementById('default-message');
             const hash = window.location.hash;
 
-            document.querySelectorAll('.gallery-section').forEach(section => {
-                section.style.display = 'none';
-            });
+            document.querySelectorAll('.gallery-section').forEach(section => section.style.display = 'none');
 
             if (hash) {
                 const galleryId = hash.substring(1);
                 defaultMessage.style.display = 'none';
                 const selectedGallery = document.getElementById(galleryId);
-                if (selectedGallery) {
-                    selectedGallery.style.display = 'block';
-                }
+                if (selectedGallery) selectedGallery.style.display = 'block';
             } else {
                 defaultMessage.style.display = 'flex';
             }
-            updateMainTitleState();
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            sidebar.style.right = -sidebarWidth + 'px';
-            displayContentBasedOnHash();
-        });
-
-        window.addEventListener('hashchange', () => {
-            displayContentBasedOnHash();
-            closeSidebar();
-        });
+        document.addEventListener('DOMContentLoaded', displayContentBasedOnHash);
+        window.addEventListener('hashchange', displayContentBasedOnHash);
 
         menuToggle.addEventListener('change', () => {
-            sidebar.style.transition = 'right 0.5s ease';
-            if (menuToggle.checked) {
-                sidebar.style.right = '0';
-            } else {
-                sidebar.style.right = -sidebarWidth + 'px';
-            }
+            sidebar.style.right = menuToggle.checked ? '0' : '-200px';
         });
     </script>
 </body>
