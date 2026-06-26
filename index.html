@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>캐챗 소설 플랫폼 (베타)</title>
-    <link rel="icon" href="파비콘.png" type="image/png" />
+    <link rel="icon" href="파比콘.png" type="image/png" />
     <style>
         /* 기본 레이아웃 및 모바일 최적화 (최대 480px) */
         html, body {
@@ -21,10 +21,10 @@
             align-items: center; /* PC에서 볼 때 중앙 정렬 */
         }
 
-        /* 전체 컨테이너를 모바일 가로 맥스값으로 제한 */
+        /* 전체 컨테이너를 모바일 가로 맥스값으로 제한 (반응형 모바일 앱 느낌) */
         .app-container {
             width: 100%;
-            max-width: 480px; /* 성은 님이 말씀하신 반응형 모바일 맥스 기준 */
+            max-width: 480px; 
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -63,7 +63,7 @@
             display: inline-block;
         }
 
-        /* 햄버거 메뉴 */
+        /* 햄버거 메뉴 토글 버튼 */
         .menu-toggle { display: none; }
         .hamburger-icon {
             display: block;
@@ -93,7 +93,7 @@
         .menu-toggle:checked + .hamburger-icon span:nth-child(2) { opacity: 0; }
         .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-6px) rotate(45deg); }
 
-        /* 사이드바 (앱 컨테이너 안에서만 돌도록 제한) */
+        /* 사이드바 (앱 컨테이너 내부 연동) */
         .sidebar {
             height: 100%;
             width: 200px;
@@ -116,7 +116,7 @@
         }
         .menu-toggle:checked ~ .sidebar { right: 0; }
 
-        /* 메인 콘텐츠 영역 */
+        /* 메인 콘텐츠 스크롤 영역 */
         .main-content {
             flex-grow: 1;
             overflow-y: auto;
@@ -132,7 +132,7 @@
             width: 100%;
         }
 
-        /* 📺 무료 충전소 */
+        /* 📺 무료 충전소 배너 */
         .reward-info {
             background: #eef2ff;
             border: 1px solid #e0e7ff;
@@ -145,7 +145,7 @@
             line-height: 1.4;
         }
 
-        /* 섹션 타이틀 */
+        /* 섹션 대제목 */
         .section-title {
             font-size: 16px;
             font-weight: bold;
@@ -154,7 +154,7 @@
             color: #111;
         }
 
-        /* ⭐ 핵심: 가로 스크롤 컨테이너 */
+        /* 1층: 가로 스크롤 스타일 */
         .horizontal-scroll-wrapper {
             display: flex;
             gap: 12px;
@@ -163,22 +163,21 @@
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
         }
-        /* 스크롤바 숨기기 */
         .horizontal-scroll-wrapper::-webkit-scrollbar {
-            display: none;
+            display: none; /* 크롬, 사파리 스크롤바 숨기기 */
         }
 
-        /* 1:1 유튜브/블로그 하이브리드 캐릭터 카드 */
+        /* 가로 스크롤용 캐릭터 카드 */
         .character-card {
-            flex: 0 0 160px; /* 카드 가로 너비 고정 */
+            flex: 0 0 160px;
             scroll-snap-align: start;
             cursor: pointer;
             display: flex;
             flex-direction: column;
         }
 
-        /* 1:1 정사각형 이미지 박스 */
-        .img-box {
+        /* 1:1 정형 이미지 박스 (가로 스크롤용) */
+        .character-card .img-box {
             width: 160px;
             height: 160px;
             border-radius: 12px;
@@ -187,13 +186,13 @@
             position: relative;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
-        .img-box img {
+        .character-card .img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        /* 캐릭터 이름 및 한줄 요약 */
+        /* 캐릭터 텍스트 정보 구역 */
         .char-info-box {
             margin-top: 8px;
             padding: 0 2px;
@@ -218,7 +217,7 @@
             overflow: hidden;
         }
 
-        /* 🪶 날개 모양 태그 스타일 */
+        /* 🪶 날개 모양 둥근 태그 칩 */
         .tag-wings {
             display: flex;
             gap: 4px;
@@ -230,11 +229,48 @@
             color: #495057;
             font-size: 10px;
             padding: 2px 6px;
-            border-radius: 10px; /* 둥근 날개 모양 */
+            border-radius: 10px;
             font-weight: 500;
         }
 
-        /* 대화방 화면 스테이지 */
+        /* 2층: 세로 신작 피드 스타일 (하꼬 제작자 노출 구역) */
+        .vertical-feed-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 15px 30px 15px;
+        }
+        .vertical-card {
+            display: flex;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .vertical-card .img-box {
+            width: 85px;
+            height: 85px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eaeaea;
+            flex-shrink: 0;
+        }
+        .vertical-card .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vertical-card .char-info-box {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 대화방 스테이지 (초기 숨김) */
         .gallery-section {
             display: none;
             padding: 15px;
@@ -251,7 +287,6 @@
 </head>
 <body>
 
-    <!-- 모바일 크기로 제한된 앱 컨테이너 -->
     <div class="app-container">
 
         <input type="checkbox" id="menu-toggle" class="menu-toggle" />
@@ -261,13 +296,11 @@
             <span></span>
         </label>
 
-        <!-- 사이드바 -->
         <div class="sidebar" id="sidebar">
-            <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 오피스물</a>
-            <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 판타지물</a>
+            <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 오피스 소설</a>
+            <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 판타지 소설</a>
         </div>
 
-        <!-- 상단 고정 광고 배너 -->
         <div class="ad-header">
             여기에 구글 배너 광고가 게재됩니다 (헤더형 광고)
         </div>
@@ -278,78 +311,31 @@
 
         <div class="main-content">
             
-            <!-- [HOME] 메인 화면 스테이지 -->
             <div id="default-message">
-                <!-- 보상형 광고 안내 -->
                 <div class="reward-info">
-                    📺 <strong>30초 무료 충전소</strong> (보상형 광고 영역)
+                    📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
                 </div>
 
-                <!-- 섹션 1: 인기 급상승 캐릭터 (가로 스크롤) -->
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
-                <div class="horizontal-scroll-wrapper">
-                    
-                    <!-- 카드 1 (기존 LWH-3.png 예시 연동) -->
-                    <div class="character-card" onclick="showGallery('office-gallery')">
-                        <div class="img-box">
-                            <img src="LWH-3.png" alt="한도윤" onerror="this.src='https://via.placeholder.com/160?text=LWH-3'">
-                        </div>
-                        <div class="char-info-box">
-                            <div class="char-name">한도윤 팀장 (29)</div>
-                            <div class="char-intro">"김 대리, 내 방으로 좀 오지? 단둘이 할 얘기가 있어서."</div>
-                            <div class="tag-wings">
-                                <span class="wing-tag">#오피스</span>
-                                <span class="wing-tag">#까칠남</span>
-                            </div>
-                        </div>
+                <div class="horizontal-scroll-wrapper" id="popular-cards">
                     </div>
 
-                    <!-- 카드 2 (기존 LWH-7.png 예시 연동) -->
-                    <div class="character-card" onclick="showGallery('fantasy-gallery')">
-                        <div class="img-box">
-                            <img src="LWH-7.png" alt="에이든" onerror="this.src='https://via.placeholder.com/160?text=LWH-7'">
-                        </div>
-                        <div class="char-info-box">
-                            <div class="char-name">에이든 (24)</div>
-                            <div class="char-intro">"너, 이 세계의 사람이 아니군. 칼을 거둘 테니 정체를 밝혀라."</div>
-                            <div class="tag-wings">
-                                <span class="wing-tag">#판타지</span>
-                                <span class="wing-tag">#군인제복</span>
-                            </div>
-                        </div>
+                <div class="section-title">방금 도착한 신작 소설 ⚡</div>
+                <div class="vertical-feed-wrapper" id="new-cards">
                     </div>
-
-                    <!-- 카드 3 (기존 LWH-12.png 예시 연동) -->
-                    <div class="character-card" onclick="showGallery('office-gallery')">
-                        <div class="img-box">
-                            <img src="LWH-12.png" alt="서진우" onerror="this.src='https://via.placeholder.com/160?text=LWH-12'">
-                        </div>
-                        <div class="char-info-box">
-                            <div class="char-name">연하남 서진우 (22)</div>
-                            <div class="char-intro">"누나, 왜 자꾸 동생 취급해요? 나 이제 애 할래, 남친 할래?"</div>
-                            <div class="tag-wings">
-                                <span class="wing-tag">#직진연하</span>
-                                <span class="wing-tag">#댕댕남</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
             </div>
 
-            <!-- [STAGE 1] 대화방 -->
             <div id="office-gallery" class="gallery-section">
                 <h2>한도윤 팀장 대화방</h2>
                 <div class="chat-box">
-                    (채팅 UI가 여기에 구현될 예정입니다.)
+                    (여기에 채팅 UI가 깔끔하게 들어갈 예정입니다.)
                 </div>
             </div>
 
-            <!-- [STAGE 2] 대화방 -->
             <div id="fantasy-gallery" class="gallery-section">
                 <h2>에이든 대화방</h2>
                 <div class="chat-box">
-                    (채팅 UI가 여기에 구현될 예정입니다.)
+                    (여기에 채팅 UI가 깔끔하게 들어갈 예정입니다.)
                 </div>
             </div>
             
@@ -357,10 +343,70 @@
     </div>
 
     <script>
-        const sidebar = document.getElementById('sidebar');
-        const menuToggle = document.getElementById('menu-toggle');
-        const mainTitle = document.getElementById('main-title');
+        // 고유 데이터 원본 배열 (성은 님의 LWH 이미지 번호 연동)
+        const characterData = [
+            { id: 'office-gallery', name: '한도윤 팀장 (29)', intro: '"김 대리, 내 방으로 좀 오지?" 까칠한 냉미남 팀장.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남'] },
+            { id: 'fantasy-gallery', name: '에이든 (24)', intro: '"너, 이 세계의 사람이 아니군." 제복 입은 젊은 군인.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복'] },
+            { id: 'office-gallery', name: '연하남 서진우 (22)', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 남친 할래요."', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남'] },
+            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', intro: "플랫폼 첫 화면에 내 자식이 뜨다니! 감격의 눈물 주르륵.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출'] }
+        ];
 
+        // 들어올 때마다 순서를 완벽하게 섞어주는 가성비 셔플 함수
+        function shuffleArray(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        // 홈 화면에 섞인 카드들을 뿌려주는 메인 빌더 함수
+        function buildMainFeeds() {
+            const popularContainer = document.getElementById('popular-cards');
+            const newContainer = document.getElementById('new-cards');
+            
+            // 데이터가 중복해서 쌓이지 않게 비워주기
+            popularContainer.innerHTML = '';
+            newContainer.innerHTML = '';
+
+            // 매번 다르게 독립적으로 셔플링
+            const shuffledPopular = shuffleArray([...characterData]);
+            const shuffledNew = shuffleArray([...characterData]);
+
+            // 1층 가로 스크롤 카드 생성
+            shuffledPopular.forEach(char => {
+                popularContainer.innerHTML += `
+                    <div class="character-card" onclick="showGallery('${char.id}')">
+                        <div class="img-box">
+                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/160?text=IMG'">
+                        </div>
+                        <div class="char-info-box">
+                            <div class="char-name">${char.name}</div>
+                            <div class="char-intro">${char.intro}</div>
+                            <div class="tag-wings">
+                                ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 2층 세로 피드 카드 생성 (하꼬 노출용)
+            shuffledNew.forEach(char => {
+                newContainer.innerHTML += `
+                    <div class="vertical-card" onclick="showGallery('${char.id}')">
+                        <div class="img-box">
+                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/160?text=IMG'">
+                        </div>
+                        <div class="char-info-box">
+                            <div class="char-name">${char.name}</div>
+                            <div class="char-intro" style="height:auto; -webkit-line-clamp:1;">${char.intro}</div>
+                            <div class="tag-wings">
+                                ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // 기본 해시 전환 및 홈 컨트롤 시스템
         function goHome() {
             if (window.location.hash === '') return;
             history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -383,7 +429,7 @@
 
         function closeSidebar() {
             menuToggle.checked = false;
-            sidebar.style.right = '-200px';
+            document.getElementById('sidebar').style.right = '-200px';
         }
 
         function displayContentBasedOnHash() {
@@ -399,14 +445,20 @@
                 if (selectedGallery) selectedGallery.style.display = 'block';
             } else {
                 defaultMessage.style.display = 'flex';
+                buildMainFeeds(); // 홈으로 돌아올 때도 한 번 더 섞어주는 디테일
             }
         }
 
-        document.addEventListener('DOMContentLoaded', displayContentBasedOnHash);
+        // 초기 구동
+        document.addEventListener('DOMContentLoaded', () => {
+            displayContentBasedOnHash();
+        });
+
         window.addEventListener('hashchange', displayContentBasedOnHash);
 
+        const menuToggle = document.getElementById('menu-toggle');
         menuToggle.addEventListener('change', () => {
-            sidebar.style.right = menuToggle.checked ? '0' : '-200px';
+            document.getElementById('sidebar').style.right = menuToggle.checked ? '0' : '-200px';
         });
     </script>
 </body>
