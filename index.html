@@ -131,7 +131,7 @@
             width: 100%;
         }
 
-        /* 📋 [개선] 시야 방해를 줄이기 위해 슬림하고 밀도 있게 변경한 가이드 배너 */
+        /* 플랫폼 가이드 배너 */
         .guide-banner {
             width: calc(100% - 30px);
             margin: 15px 15px 15px 15px;
@@ -176,17 +176,17 @@
             font-size: 16px;
             font-weight: bold;
             padding: 0 15px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: #111;
         }
 
-        /* 🛠️ [요청 반영] 마진 및 패딩 조절로 왼쪽 라인을 맞춘 가로 스크롤 */
+        /* 인기 캐릭터 가로 스크롤 스타일 */
         .horizontal-scroll-wrapper {
             display: flex;
             gap: 12px;
             overflow-x: auto;
-            margin-left: 15px; /* 왼쪽 여백 추가 */
-            padding: 0 15px 25px 0; /* 우측 끝 여백 확보 */
+            margin-left: 15px; 
+            padding: 0 15px 25px 0; 
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
         }
@@ -194,41 +194,104 @@
             display: none;
         }
 
-        /* 공통 캐릭터 카드 스타일 */
+        /* 공통 캐릭터 카드 기본 (가로 스크롤용) */
         .character-card {
             cursor: pointer;
             display: flex;
             flex-direction: column;
         }
-
         .horizontal-scroll-wrapper .character-card {
             flex: 0 0 160px;
             scroll-snap-align: start;
         }
-
-        /* 1:1 정형 이미지 박스 */
-        .character-card .img-box {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #eaeaea;
-            position: relative;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-        
         .horizontal-scroll-wrapper .character-card .img-box {
             width: 160px;
             height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #eaeaea;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
-
-        .character-card .img-box img {
+        .horizontal-scroll-wrapper .character-card .img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        /* 캐릭터 텍스트 정보 구역 */
+        /* 🛠️ [신규 추가] 신작 소설 리스트 스타일 (기능성 극대화 가로 분할 구조) */
+        .vertical-feed-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 0 15px 25px 15px;
+        }
+        
+        /* 신작 전용 가로형 직사각형 로우 박스 */
+        .new-story-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .new-story-row:last-child {
+            border-bottom: none; /* 마지막 요소 선 제거 */
+        }
+
+        /* 썸네일 왼쪽 배치 (1:1 유지, 시야 방해 없는 컴팩트 직사각형 박스화) */
+        .new-story-row .img-box-mini {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+        .new-story-row .img-box-mini img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 오른쪽 텍스트 메타 영역 */
+        .new-story-row .story-meta {
+            flex-grow: 1;
+            min-width: 0; /* 텍스트 말줄임표 작동 방어코드 */
+            display: flex;
+            flex-direction: column;
+        }
+        .new-story-row .story-title-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+        .new-story-row .story-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #111;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .new-story-row .author-name {
+            font-size: 11px;
+            color: #999;
+            margin-left: 6px;
+            flex-shrink: 0;
+        }
+        .new-story-row .story-intro {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+
+        /* 캐릭터 공통 텍스트 정보 및 태그 칩 */
         .char-info-box {
             margin-top: 8px;
             padding: 0 2px;
@@ -238,9 +301,6 @@
             font-weight: bold;
             color: #222;
             margin-bottom: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .char-intro {
             font-size: 11px;
@@ -252,12 +312,9 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-
-        /* 태그 칩 */
         .tag-wings {
             display: flex;
             gap: 4px;
-            margin-top: 6px;
             flex-wrap: wrap;
         }
         .wing-tag {
@@ -267,22 +324,6 @@
             padding: 2px 6px;
             border-radius: 10px;
             font-weight: 500;
-        }
-
-        /* 세로 신작 피드 스타일 */
-        .vertical-feed-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 0 15px 30px 15px;
-        }
-        
-        .vertical-feed-wrapper .character-card {
-            width: 100%;
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
         /* 하단 푸터 (15px, 5px 압축형) */
@@ -370,11 +411,11 @@
                     📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
                 </div>
 
+                <!-- 🛠️ 구조 개편: 직사각형 리스트 구조로 변신한 신작 구역 -->
                 <div class="section-title">방금 도착한 신작 소설 ⚡</div>
                 <div class="vertical-feed-wrapper" id="new-cards"></div>
 
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
-                <!-- 🛠️ 여백 보정 완료된 가로 스크롤 컴포넌트 -->
                 <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
 
                 <!-- 푸터 -->
@@ -409,11 +450,12 @@
     </div>
 
     <script>
+        // 임시 더미데이터에 기획 방향에 맞는 작가명(author) 필드 추가
         const characterData = [
-            { id: 'office-gallery', name: '한도윤 팀장 (29)', intro: '"김 대리, 내 방으로 좀 오지?" 까칠한 냉미남 팀장.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남'] },
-            { id: 'fantasy-gallery', name: '에이든 (24)', intro: '"너, 이 세계의 사람이 아니군." 제복 입은 젊은 군인.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복'] },
-            { id: 'office-gallery', name: '연하남 서진우 (22)', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 남친 할래요."', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남'] },
-            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', intro: "플랫폼 첫 화면에 내 자식이 뜨다니! 감격의 눈물 주르륵.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출'] }
+            { id: 'office-gallery', name: '한도윤 팀장 (29)', author: '로맨스장인', intro: '"김 대리, 내 방으로 좀 오지?" 까칠한 냉미남 팀장.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남'] },
+            { id: 'fantasy-gallery', name: '에이든 (24)', author: '판타지마스터', intro: '"너, 이 세계의 사람이 아니군." 제복 입은 젊은 군인.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복'] },
+            { id: 'office-gallery', name: '연하남 서진우 (22)', author: '초코라떼', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 남친 할래요."', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남'] },
+            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', author: '운영진', intro: "플랫폼 첫 화면에 내 자식이 뜨다니! 감격의 눈물 주르륵.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출'] }
         ];
 
         function shuffleArray(array) {
@@ -430,6 +472,7 @@
             const shuffledPopular = shuffleArray([...characterData]);
             const shuffledNew = shuffleArray([...characterData]);
 
+            // 1. 인기 피드 (가로 스크롤 - 기존 1:1 유지)
             shuffledPopular.forEach(char => {
                 popularContainer.innerHTML += `
                     <div class="character-card" onclick="showGallery('${char.id}')">
@@ -447,15 +490,19 @@
                 `;
             });
 
+            // 2. 🛠️ 신작 피드 (요청하신 가로 분할 리스트 직사각형 구조로 빌드)
             shuffledNew.forEach(char => {
                 newContainer.innerHTML += `
-                    <div class="character-card" onclick="showGallery('${char.id}')">
-                        <div class="img-box">
-                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/480x480?text=NEW+BOOK'">
+                    <div class="new-story-row" onclick="showGallery('${char.id}')">
+                        <div class="img-box-mini">
+                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/60?text=THUMB'">
                         </div>
-                        <div class="char-info-box">
-                            <div class="char-name">${char.name}</div>
-                            <div class="char-intro" style="height:auto; -webkit-line-clamp:2;">${char.intro}</div>
+                        <div class="story-meta">
+                            <div class="story-title-row">
+                                <span class="story-name">${char.name}</span>
+                                <span class="author-name">작가: ${char.author}</span>
+                            </div>
+                            <div class="story-intro">${char.intro}</div>
                             <div class="tag-wings">
                                 ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
                             </div>
@@ -482,7 +529,7 @@
                 document.querySelector('.main-content').scrollTop = 0;
                 history.replaceState(null, '', '#' + galleryId);
                 
-                // 대화방 들어갈 때 하단 고정 광고 숨기기 (개선사항 2번 반영)
+                // 🛠️ 대화방 입장 시 하단 광고 레이아웃 숨김 처리 완료
                 document.getElementById('sticky-ad').style.display = 'none';
                 document.querySelector('.main-content').style.paddingBottom = '0';
             }
@@ -506,12 +553,13 @@
                 const selectedGallery = document.getElementById(galleryId);
                 if (selectedGallery) {
                     selectedGallery.style.display = 'block';
+                    // 대화방 해시 진입 시에도 광고 차단 방어막
                     document.getElementById('sticky-ad').style.display = 'none';
                     document.querySelector('.main-content').style.paddingBottom = '0';
                 }
             } else {
                 defaultMessage.style.display = 'flex';
-                // 홈으로 돌아오면 하단 광고 다시 켜기
+                // 홈 메인 피드로 복귀 시에만 하단 고정 광고 복구
                 document.getElementById('sticky-ad').style.display = 'flex';
                 document.querySelector('.main-content').style.paddingBottom = '50px';
                 buildMainFeeds();
