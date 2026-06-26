@@ -93,7 +93,7 @@
         .menu-toggle:checked + .hamburger-icon span:nth-child(2) { opacity: 0; }
         .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-6px) rotate(45deg); }
 
-        /* 사이드바 (앱 컨테이너 내부 연동) */
+        /* 사이드바 */
         .sidebar {
             height: 100%;
             width: 200px;
@@ -122,7 +122,8 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            padding: 15px 0;
+            /* 🔥 중요: 하단 고정 광고(50px)에 콘텐츠가 가려지지 않도록 패딩 추가 */
+            padding: 15px 0 65px 0; 
             -webkit-overflow-scrolling: touch;
         }
 
@@ -154,7 +155,7 @@
             color: #111;
         }
 
-        /* 가로 스크롤 스타일 (이제 하단 '인기' 섹션) */
+        /* 가로 스크롤 스타일 */
         .horizontal-scroll-wrapper {
             display: flex;
             gap: 12px;
@@ -164,17 +165,16 @@
             -webkit-overflow-scrolling: touch;
         }
         .horizontal-scroll-wrapper::-webkit-scrollbar {
-            display: none; /* 크롬, 사파리 스크롤바 숨기기 */
+            display: none;
         }
 
-        /* 공통 캐릭터 카드 스타일 (가로/세로 피드 공통 사용 가능) */
+        /* 공통 캐릭터 카드 스타일 */
         .character-card {
             cursor: pointer;
             display: flex;
             flex-direction: column;
         }
 
-        /* 가로 스크롤용 특화 설정 */
         .horizontal-scroll-wrapper .character-card {
             flex: 0 0 160px;
             scroll-snap-align: start;
@@ -182,9 +182,8 @@
 
         /* 1:1 정형 이미지 박스 */
         .character-card .img-box {
-            width: 100%; /* 부모 너비에 맞춤 */
-            /* 가로 스크롤에서는 flex-basis로 너비가 잡히고, 세로 피드에서는 컨테이너 패딩에 맞춰 잡힘 */
-            aspect-ratio: 1 / 1; /* 정사각형 비율 유지 */
+            width: 100%;
+            aspect-ratio: 1 / 1;
             border-radius: 12px;
             overflow: hidden;
             background-color: #eaeaea;
@@ -192,7 +191,6 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
         
-        /* 가로 스크롤 이미지 박스 고정 크기 (기존 스타일 유지) */
         .horizontal-scroll-wrapper .character-card .img-box {
             width: 160px;
             height: 160px;
@@ -222,14 +220,14 @@
             font-size: 11px;
             color: #777;
             line-height: 1.3;
-            height: 2.6em; /* 두 줄 제한 */
+            height: 2.6em;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
-        /* 🪶 날개 모양 둥근 태그 칩 */
+        /* 태그 칩 */
         .tag-wings {
             display: flex;
             gap: 4px;
@@ -245,27 +243,41 @@
             font-weight: 500;
         }
 
-        /* 세로 신작 피드 스타일 (이제 상단, 유튜브 스타일) */
+        /* 세로 신작 피드 스타일 (유튜브 스타일) */
         .vertical-feed-wrapper {
             display: flex;
             flex-direction: column;
-            gap: 20px; /* 카드 간격 넓힘 (유튜브 스타일) */
+            gap: 20px;
             padding: 0 15px 30px 15px;
         }
         
-        /* 세로 피드용 카드 설정 (기본 character-card 상속 및 재정의) */
         .vertical-feed-wrapper .character-card {
             width: 100%;
             background: #fff;
-            /* 유튜브 스타일은 테두리 없이 이미지가 꽉 차는 느낌이 좋지만, 
-               기존 스타일과 통일감을 위해 둥근 모서리와 그림자만 유지 */
             border-radius: 12px;
-            overflow: hidden; /* 이미지가 튀어나가지 않게 */
-            /* padding: 10px; 이전 가로형 카드 패딩 제거 */
+            overflow: hidden;
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
-        /* 대화방 스테이지 (초기 숨김) */
+        /* 📌 [신규 추가] 화면 최하단 고정 스티키 광고 레이아웃 */
+        .ad-sticky-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px; /* 모바일 하단 광고 표준 규격 두께 */
+            background-color: #222222;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            z-index: 999; /* 메인 콘텐츠보다는 위, 사이드바보다는 아래 */
+            border-top: 1px solid #333;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 대화방 스테이지 */
         .gallery-section {
             display: none;
             padding: 15px;
@@ -312,12 +324,10 @@
                 </div>
 
                 <div class="section-title">방금 도착한 신작 소설 ⚡</div>
-                <div class="vertical-feed-wrapper" id="new-cards">
-                    </div>
+                <div class="vertical-feed-wrapper" id="new-cards"></div>
 
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
-                <div class="horizontal-scroll-wrapper" id="popular-cards">
-                    </div>
+                <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
             </div>
 
             <div id="office-gallery" class="gallery-section">
@@ -335,10 +345,14 @@
             </div>
             
         </div>
+
+        <div class="ad-sticky-footer" id="sticky-ad">
+            📱 하단 상시 고정형 광고 영역 (수익 극대화 존)
+        </div>
+
     </div>
 
     <script>
-        // 고유 데이터 원본 배열 (성은 님의 LWH 이미지 번호 연동)
         const characterData = [
             { id: 'office-gallery', name: '한도윤 팀장 (29)', intro: '"김 대리, 내 방으로 좀 오지?" 까칠한 냉미남 팀장.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남'] },
             { id: 'fantasy-gallery', name: '에이든 (24)', intro: '"너, 이 세계의 사람이 아니군." 제복 입은 젊은 군인.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복'] },
@@ -346,25 +360,20 @@
             { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', intro: "플랫폼 첫 화면에 내 자식이 뜨다니! 감격의 눈물 주르륵.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출'] }
         ];
 
-        // 들어올 때마다 순서를 완벽하게 섞어주는 가성비 셔플 함수
         function shuffleArray(array) {
             return array.sort(() => Math.random() - 0.5);
         }
 
-        // 홈 화면에 섞인 카드들을 뿌려주는 메인 빌더 함수
         function buildMainFeeds() {
             const popularContainer = document.getElementById('popular-cards');
             const newContainer = document.getElementById('new-cards');
             
-            // 데이터가 중복해서 쌓이지 않게 비워주기
             popularContainer.innerHTML = '';
             newContainer.innerHTML = '';
 
-            // 매번 다르게 독립적으로 셔플링
             const shuffledPopular = shuffleArray([...characterData]);
             const shuffledNew = shuffleArray([...characterData]);
 
-            // [하단] 인기 캐릭터: 가로 스크롤 카드 생성 (기존 유지)
             shuffledPopular.forEach(char => {
                 popularContainer.innerHTML += `
                     <div class="character-card" onclick="showGallery('${char.id}')">
@@ -382,7 +391,6 @@
                 `;
             });
 
-            // [상단] 신작 소설: 세로 피드 카드 생성 (유튜브/정사각형 스타일로 변경)
             shuffledNew.forEach(char => {
                 newContainer.innerHTML += `
                     <div class="character-card" onclick="showGallery('${char.id}')">
@@ -401,7 +409,6 @@
             });
         }
 
-        // 기본 해시 전환 및 홈 컨트롤 시스템
         function goHome() {
             if (window.location.hash === '') return;
             history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -440,11 +447,10 @@
                 if (selectedGallery) selectedGallery.style.display = 'block';
             } else {
                 defaultMessage.style.display = 'flex';
-                buildMainFeeds(); // 홈으로 돌아올 때도 한 번 더 섞어주는 디테일
+                buildMainFeeds();
             }
         }
 
-        // 초기 구동
         document.addEventListener('DOMContentLoaded', () => {
             displayContentBasedOnHash();
         });
