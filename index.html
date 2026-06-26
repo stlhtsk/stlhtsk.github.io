@@ -154,7 +154,7 @@
             color: #111;
         }
 
-        /* 1층: 가로 스크롤 스타일 */
+        /* 가로 스크롤 스타일 (이제 하단 '인기' 섹션) */
         .horizontal-scroll-wrapper {
             display: flex;
             gap: 12px;
@@ -167,25 +167,37 @@
             display: none; /* 크롬, 사파리 스크롤바 숨기기 */
         }
 
-        /* 가로 스크롤용 캐릭터 카드 */
+        /* 공통 캐릭터 카드 스타일 (가로/세로 피드 공통 사용 가능) */
         .character-card {
-            flex: 0 0 160px;
-            scroll-snap-align: start;
             cursor: pointer;
             display: flex;
             flex-direction: column;
         }
 
-        /* 1:1 정형 이미지 박스 (가로 스크롤용) */
+        /* 가로 스크롤용 특화 설정 */
+        .horizontal-scroll-wrapper .character-card {
+            flex: 0 0 160px;
+            scroll-snap-align: start;
+        }
+
+        /* 1:1 정형 이미지 박스 */
         .character-card .img-box {
-            width: 160px;
-            height: 160px;
+            width: 100%; /* 부모 너비에 맞춤 */
+            /* 가로 스크롤에서는 flex-basis로 너비가 잡히고, 세로 피드에서는 컨테이너 패딩에 맞춰 잡힘 */
+            aspect-ratio: 1 / 1; /* 정사각형 비율 유지 */
             border-radius: 12px;
             overflow: hidden;
             background-color: #eaeaea;
             position: relative;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
+        
+        /* 가로 스크롤 이미지 박스 고정 크기 (기존 스타일 유지) */
+        .horizontal-scroll-wrapper .character-card .img-box {
+            width: 160px;
+            height: 160px;
+        }
+
         .character-card .img-box img {
             width: 100%;
             height: 100%;
@@ -233,41 +245,24 @@
             font-weight: 500;
         }
 
-        /* 2층: 세로 신작 피드 스타일 (하꼬 제작자 노출 구역) */
+        /* 세로 신작 피드 스타일 (이제 상단, 유튜브 스타일) */
         .vertical-feed-wrapper {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 20px; /* 카드 간격 넓힘 (유튜브 스타일) */
             padding: 0 15px 30px 15px;
         }
-        .vertical-card {
-            display: flex;
-            gap: 12px;
-            background: #fff;
-            border: 1px solid #eee;
-            border-radius: 12px;
-            padding: 10px;
-            cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
-        .vertical-card .img-box {
-            width: 85px;
-            height: 85px;
-            border-radius: 8px;
-            overflow: hidden;
-            background-color: #eaeaea;
-            flex-shrink: 0;
-        }
-        .vertical-card .img-box img {
+        
+        /* 세로 피드용 카드 설정 (기본 character-card 상속 및 재정의) */
+        .vertical-feed-wrapper .character-card {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .vertical-card .char-info-box {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            background: #fff;
+            /* 유튜브 스타일은 테두리 없이 이미지가 꽉 차는 느낌이 좋지만, 
+               기존 스타일과 통일감을 위해 둥근 모서리와 그림자만 유지 */
+            border-radius: 12px;
+            overflow: hidden; /* 이미지가 튀어나가지 않게 */
+            /* padding: 10px; 이전 가로형 카드 패딩 제거 */
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
         /* 대화방 스테이지 (초기 숨김) */
@@ -316,12 +311,12 @@
                     📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
                 </div>
 
-                <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
-                <div class="horizontal-scroll-wrapper" id="popular-cards">
-                    </div>
-
                 <div class="section-title">방금 도착한 신작 소설 ⚡</div>
                 <div class="vertical-feed-wrapper" id="new-cards">
+                    </div>
+
+                <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
+                <div class="horizontal-scroll-wrapper" id="popular-cards">
                     </div>
             </div>
 
@@ -369,7 +364,7 @@
             const shuffledPopular = shuffleArray([...characterData]);
             const shuffledNew = shuffleArray([...characterData]);
 
-            // 1층 가로 스크롤 카드 생성
+            // [하단] 인기 캐릭터: 가로 스크롤 카드 생성 (기존 유지)
             shuffledPopular.forEach(char => {
                 popularContainer.innerHTML += `
                     <div class="character-card" onclick="showGallery('${char.id}')">
@@ -387,16 +382,16 @@
                 `;
             });
 
-            // 2층 세로 피드 카드 생성 (하꼬 노출용)
+            // [상단] 신작 소설: 세로 피드 카드 생성 (유튜브/정사각형 스타일로 변경)
             shuffledNew.forEach(char => {
                 newContainer.innerHTML += `
-                    <div class="vertical-card" onclick="showGallery('${char.id}')">
+                    <div class="character-card" onclick="showGallery('${char.id}')">
                         <div class="img-box">
-                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/160?text=IMG'">
+                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/480x480?text=NEW+BOOK'">
                         </div>
                         <div class="char-info-box">
                             <div class="char-name">${char.name}</div>
-                            <div class="char-intro" style="height:auto; -webkit-line-clamp:1;">${char.intro}</div>
+                            <div class="char-intro" style="height:auto; -webkit-line-clamp:2;">${char.intro}</div>
                             <div class="tag-wings">
                                 ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
                             </div>
