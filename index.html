@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>갤러리</title>
+    <title>캐챗 소설 플랫폼 (베타)</title>
     <link rel="icon" href="파비콘.png" type="image/png" />
     <style>
+        /* 기본 레이아웃 초기화 및 고정 */
         html, body {
             height: 100%;
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Malgun Gothic', Arial, sans-serif;
             background-color: #f8f8f8;
             color: #333;
             overflow: hidden;
@@ -18,35 +19,50 @@
             display: flex;
             flex-direction: column;
         }
+
+        /* [상단 헤더] 구글 배너 광고가 들어갈 자리 */
+        .ad-header {
+            width: 100%;
+            height: 80px;
+            background-color: #e1e1e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
         header {
             background-color: #ffffff;
-            padding: 20px;
+            padding: 15px;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
             position: relative;
             flex-shrink: 0;
         }
-        h1 {
+        header h1 {
             margin: 0;
-            color: #333;
+            font-size: 20px;
+            color: #111;
             cursor: pointer;
             display: inline-block;
-            padding: 0 5px;
         }
-        h1.home-active {
-            color: #aaa;
+        header h1.home-active {
+            color: #111;
             cursor: default;
             pointer-events: none;
         }
-        .menu-toggle {
-            display: none;
-        }
+
+        /* 사이드바 메뉴 토글 버튼 (햄버거) */
+        .menu-toggle { display: none; }
         .hamburger-icon {
             display: block;
             width: 30px;
             height: 20px;
             position: absolute;
-            top: 25px;
+            top: 18px;
             right: 20px;
             cursor: pointer;
             z-index: 1001;
@@ -64,15 +80,12 @@
         .hamburger-icon span:nth-child(1) { top: 0; }
         .hamburger-icon span:nth-child(2) { top: 8px; }
         .hamburger-icon span:nth-child(3) { top: 16px; }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(1) {
-            transform: translateY(8px) rotate(-45deg);
-        }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(2) {
-            opacity: 0;
-        }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(3) {
-            transform: translateY(-8px) rotate(45deg);
-        }
+        
+        .menu-toggle:checked + .hamburger-icon span:nth-child(1) { transform: translateY(8px) rotate(-45deg); }
+        .menu-toggle:checked + .hamburger-icon span:nth-child(2) { opacity: 0; }
+        .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-8px) rotate(45deg); }
+
+        /* 사이드바 스타일 (우측 슬라이드) */
         .sidebar {
             height: 100%;
             width: 250px;
@@ -89,109 +102,108 @@
         .sidebar a.sidebar-link {
             padding: 15px 25px;
             text-decoration: none;
-            font-size: 20px;
+            font-size: 16px;
             color: #f1f1f1;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            display: block;
             transition: 0.3s;
+            border-bottom: 1px solid #333;
         }
         .sidebar a.sidebar-link:hover {
             color: #fff;
-            background-color: #575757;
-        }
-        .sidebar a.sidebar-link .thumbnail {
-            width: 50px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 4px;
             background-color: #444;
-            flex-shrink: 0;
         }
-        .menu-toggle:checked ~ .sidebar {
-            right: 0;
-        }
+        .menu-toggle:checked ~ .sidebar { right: 0; }
+
+        /* 메인 콘텐츠 영역 (스크롤 가능) */
         .main-content {
             flex-grow: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
             align-items: center;
             padding: 20px;
-            text-align: center;
             -webkit-overflow-scrolling: touch;
         }
-        .gallery-section {
-            display: none;
-            width: 100%;
-            max-width: 1200px;
-            margin-top: 0;
-            padding-top: 0;
-            padding-bottom: 20px;
-        }
-        .gallery-section h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            margin-top: 0;
-        }
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 0 20px;
-            margin: 0 auto;
-            max-width: 100%;
-        }
-        .image-placeholder {
-            background-color: #e0e0e0;
-            border: 1px solid #ccc;
-            height: 150px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #666;
-            font-size: 1em;
-            text-align: center;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-        .image-placeholder img {
-            width: 100%;
-            height: calc(100% - 20px);
-            object-fit: cover;
-            display: block;
-        }
-        .image-placeholder span {
-            font-size: 0.9em;
-            color: #444;
-            margin-top: 5px;
-        }
+
+        /* 메인 홈 화면 */
         #default-message {
             display: flex;
             flex-direction: column;
-            font-size: 2em;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 10px;
+        }
+
+        /* 📺 보상형 광고 안내 영역 */
+        .reward-info {
+            background: #eef2ff;
+            border: 1px solid #e0e7ff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            color: #4f46e5;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* 캐릭터 리스트 피드 */
+        .character-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* 캐릭터 블로그/유튜브 스타일 피드 카드 */
+        .character-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .character-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
             color: #555;
-            flex-grow: 1;
-            justify-content: center;
-            align-items: center;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-weight: bold;
         }
-        #default-message img {
-            max-width: 80%;
-            height: auto;
-            margin-bottom: 20px;
-            animation: pulse-grow 0.8s ease-in-out infinite alternate;
+        .char-name { font-size: 18px; font-weight: bold; color: #111; margin-bottom: 6px; }
+        .char-intro { font-size: 13px; color: #666; line-height: 1.5; }
+
+        /* 스테이지 분리: 대화방 화면 (초기엔 숨김) */
+        .gallery-section {
+            display: none;
+            width: 100%;
+            max-width: 600px;
         }
-        @keyframes pulse-grow {
-            0% { transform: scale(1); }
-            50% { transform: scale(0.9); }
-            100% { transform: scale(1); }
+        .chat-box {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            min-height: 300px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
         }
     </style>
 </head>
 <body>
+
     <input type="checkbox" id="menu-toggle" class="menu-toggle" />
     <label for="menu-toggle" class="hamburger-icon">
         <span></span>
@@ -199,67 +211,63 @@
         <span></span>
     </label>
 
+    <!-- 사이드바 내비게이션 -->
     <div class="sidebar" id="sidebar">
-        <a href="#" onclick="showGallery('lwh-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="LWH 썸네일" />
-            LWH
-        </a>
-        <a href="#" onclick="showGallery('byu-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="BYU 썸네일" />
-            BYU
-        </a>
-        <a href="#" onclick="showGallery('osw-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="OSW 썸네일" />
-            OSW
-        </a>
-        <a href="#" onclick="showGallery('dct-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="DCT 썸네일" />
-            DCT
-        </a>
-        <a href="#" onclick="showGallery('cew-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="CEW 썸네일" />
-            CEW
-        </a>
-        <a href="#" onclick="showGallery('sjm-gallery'); return false;" class="sidebar-link">
-            <img class="thumbnail" alt="SJM 썸네일" />
-            SJM
-        </a>
+        <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 냉미남 오피스물</a>
+        <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 새로운 세계관</a>
+    </div>
+
+    <!-- 상단 고정 헤더형 광고 배너 -->
+    <div class="ad-header">
+        여기에 구글 배너 광고가 게재됩니다 (헤더형 광고 배너)
     </div>
 
     <header>
-        <h1 id="main-title" onclick="goHome()">갤러리</h1>
+        <h1 id="main-title" onclick="goHome()">캐챗 베타</h1>
     </header>
 
     <div class="main-content">
-        <div id="lwh-gallery" class="gallery-section">
-            <h2>LWH 갤러리</h2>
-            <div class="image-grid"></div>
+        
+        <!-- [HOME] 기본 메인 화면 스테이지 -->
+        <div id="default-message">
+            <!-- 보상형 광고 안내 띠 -->
+            <div class="reward-info">
+                📺 <strong>30초 무료 충전소</strong><br>
+                오늘 남은 광고 시청 한도: 20/20회 (보상형 광고 연동 영역)
+            </div>
+
+            <!-- 캐릭터 카드 피드 -->
+            <div class="character-list">
+                <div class="character-card" onclick="showGallery('office-gallery')">
+                    <span class="tag">#오피스 로맨스 #까칠남 #팀장님</span>
+                    <div class="char-name">한도윤 팀장 (29)</div>
+                    <div class="char-intro">"김 대리, 오늘 제출한 기획서 말이야. 내 방으로 좀 오지? 단둘이 할 얘기가 있어서." 공과 사가 철저한 무결점 냉미남 팀장. 하지만 왜 나한테만 시선이 머무는 걸까?</div>
+                </div>
+
+                <div class="character-card" onclick="showGallery('fantasy-gallery')">
+                    <span class="tag">#이세계 #다크판타지 #군인 #제복</span>
+                    <div class="char-name">에이든 (24)</div>
+                    <div class="char-intro">빛이 사라지고 소리만이 영혼을 증명하는 세계 '아스카르'. 연노란색 제복을 입은 그가 나를 보며 칼을 거두었다. "너, 이 세계의 사람이 아니군."</div>
+                </div>
+            </div>
         </div>
-        <div id="byu-gallery" class="gallery-section">
-            <h2>BYU 갤러리</h2>
-            <div class="image-grid"></div>
+
+        <!-- [STAGE 1] 냉미남 오피스물 대화방 -->
+        <div id="office-gallery" class="gallery-section">
+            <h2>한도윤 팀장 대화방</h2>
+            <div class="chat-box">
+                (여기에 실시간 구글 제미나이 API 연동 채팅창이 구현될 예정입니다. 대화당 약 600토큰 기준)
+            </div>
         </div>
-        <div id="osw-gallery" class="gallery-section">
-            <h2>OSW 갤러리</h2>
-            <div class="image-grid"></div>
-        </div>
-        <div id="dct-gallery" class="gallery-section">
-            <h2>DCT 갤러리</h2>
-            <div class="image-grid"></div>
-        </div>
-        <div id="cew-gallery" class="gallery-section">
-            <h2>CEW 갤러리</h2>
-            <div class="image-grid"></div>
-        </div>
-        <div id="sjm-gallery" class="gallery-section">
-            <h2>SJM 갤러리</h2>
-            <div class="image-grid"></div>
+
+        <!-- [STAGE 2] 새로운 세계관 대화방 -->
+        <div id="fantasy-gallery" class="gallery-section">
+            <h2>에이든 대화방</h2>
+            <div class="chat-box">
+                (여기에 실시간 구글 제미나이 API 연동 채팅창이 구현될 예정입니다. 대화당 약 600토큰 기준)
+            </div>
         </div>
         
-        <div id="default-message">
-            <img src="main_img.png" alt="메인 이미지" />
-            <span>갤러리</span>
-        </div>
     </div>
 
     <script>
@@ -267,9 +275,6 @@
         const menuToggle = document.getElementById('menu-toggle');
         const mainTitle = document.getElementById('main-title');
         const sidebarWidth = 250;
-        let touchStartX = 0;
-        let isDragging = false;
-        let currentSidebarRight = -sidebarWidth;
 
         function updateMainTitleState() {
             if (window.location.hash === '') {
@@ -282,12 +287,8 @@
         function goHome() {
             if (window.location.hash === '') return;
             history.replaceState(null, '', window.location.pathname + window.location.search);
-            menuToggle.checked = false;
-            sidebar.style.right = -sidebarWidth + 'px';
-            sidebar.style.transition = 'right 0.5s ease';
-            currentSidebarRight = -sidebarWidth;
+            closeSidebar();
             displayContentBasedOnHash();
-            updateMainTitleState();
         }
 
         function showGallery(galleryId) {
@@ -303,88 +304,45 @@
                 history.replaceState(null, '', '#' + galleryId);
             }
 
+            closeSidebar();
+            updateMainTitleState();
+        }
+
+        function closeSidebar() {
             menuToggle.checked = false;
             sidebar.style.right = -sidebarWidth + 'px';
             sidebar.style.transition = 'right 0.5s ease';
-            currentSidebarRight = -sidebarWidth;
-            updateMainTitleState();
-            updateSidebarThumbnails();
         }
 
         function displayContentBasedOnHash() {
             const defaultMessage = document.getElementById('default-message');
             const hash = window.location.hash;
 
+            document.querySelectorAll('.gallery-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
             if (hash) {
                 const galleryId = hash.substring(1);
-                document.querySelectorAll('.gallery-section').forEach(section => {
-                    section.style.display = 'none';
-                });
                 defaultMessage.style.display = 'none';
                 const selectedGallery = document.getElementById(galleryId);
                 if (selectedGallery) {
                     selectedGallery.style.display = 'block';
                 }
             } else {
-                document.querySelectorAll('.gallery-section').forEach(section => {
-                    section.style.display = 'none';
-                });
                 defaultMessage.style.display = 'flex';
             }
             updateMainTitleState();
         }
 
-        function createGalleryItems(containerSelector, prefix, count) {
-            const container = document.querySelector(containerSelector);
-            if (!container) return;
-            container.innerHTML = '';
-            for (let i = 1; i <= count; i++) {
-                const div = document.createElement('div');
-                div.className = 'image-placeholder';
-                const img = document.createElement('img');
-                img.src = `${prefix}-${i}.png`;
-                img.alt = `${prefix}-${i}`;
-                div.appendChild(img);
-                const span = document.createElement('span');
-                span.textContent = `${prefix}-${i}`;
-                div.appendChild(span);
-                container.appendChild(div);
-            }
-        }
-
-        function updateSidebarThumbnails() {
-            const sidebarLinks = document.querySelectorAll('.sidebar-link');
-            sidebarLinks.forEach(link => {
-                const text = link.textContent.trim();
-                const galleryId = text.toLowerCase() + '-gallery';
-                const firstImg = document.querySelector(`#${galleryId} .image-grid img`);
-                const thumbnail = link.querySelector('.thumbnail');
-                if (firstImg && thumbnail) {
-                    thumbnail.src = firstImg.src;
-                    thumbnail.alt = `${text} 썸네일`;
-                }
-            });
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             sidebar.style.right = -sidebarWidth + 'px';
-            
-            // 이미지 박스 생성
-            createGalleryItems('#lwh-gallery .image-grid', 'LWH', 31);
-            createGalleryItems('#byu-gallery .image-grid', 'BYU', 46);
-            createGalleryItems('#osw-gallery .image-grid', 'OSW', 24);
-            createGalleryItems('#dct-gallery .image-grid', 'DCT', 23);
-            createGalleryItems('#cew-gallery .image-grid', 'CEW', 5);
-            createGalleryItems('#sjm-gallery .image-grid', 'SJM', 41);
-
-            updateSidebarThumbnails();
             displayContentBasedOnHash();
         });
 
         window.addEventListener('hashchange', () => {
             displayContentBasedOnHash();
-            menuToggle.checked = false;
-            sidebar.style.right = -sidebarWidth + 'px';
+            closeSidebar();
         });
 
         menuToggle.addEventListener('change', () => {
