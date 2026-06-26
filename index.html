@@ -218,35 +218,35 @@
             object-fit: cover;
         }
 
-        /* 🛠️ [신규 추가] 신작 소설 리스트 스타일 (기능성 극대화 가로 분할 구조) */
+        /* 신작 소설 리스트 스타일 */
         .vertical-feed-wrapper {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
             padding: 0 15px 25px 15px;
         }
         
-        /* 신작 전용 가로형 직사각형 로우 박스 */
         .new-story-row {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
             cursor: pointer;
-            padding-bottom: 14px;
+            padding-bottom: 16px;
             border-bottom: 1px solid #f1f3f5;
         }
         .new-story-row:last-child {
-            border-bottom: none; /* 마지막 요소 선 제거 */
+            border-bottom: none;
         }
 
-        /* 썸네일 왼쪽 배치 (1:1 유지, 시야 방해 없는 컴팩트 직사각형 박스화) */
+        /* 🛠️ [요청 반영] 썸네일 박스 크기 120 정사각형으로 대폭 확장 */
         .new-story-row .img-box-mini {
-            width: 60px;
-            height: 60px;
+            width: 120px;
+            height: 120px;
             flex-shrink: 0;
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
             background-color: #eaeaea;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
         .new-story-row .img-box-mini img {
             width: 100%;
@@ -254,41 +254,54 @@
             object-fit: cover;
         }
 
-        /* 오른쪽 텍스트 메타 영역 */
+        /* 오른쪽 메타 데이터 정렬 구역 */
         .new-story-row .story-meta {
             flex-grow: 1;
-            min-width: 0; /* 텍스트 말줄임표 작동 방어코드 */
+            min-width: 0; 
             display: flex;
             flex-direction: column;
+            padding-top: 2px;
         }
+        
+        /* 🛠️ [요청 반영] 작가 이름을 타이틀 우측에 자연스럽게 붙이는 래퍼 구조 */
         .new-story-row .story-title-row {
             display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            margin-bottom: 3px;
+            align-items: center; /* 라인 밸런스 정렬 */
+            flex-wrap: nowrap;
+            width: 100%;
+            margin-bottom: 6px;
         }
         .new-story-row .story-name {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             color: #111;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 70%; /* 닉네임 공간 보장을 위한 타이틀 폭 제한 */
         }
+        /* 🛠️ [요청 반영] @작가이름 포맷팅 및 간격 최적화 */
         .new-story-row .author-name {
             font-size: 11px;
-            color: #999;
+            color: #888;
             margin-left: 6px;
-            flex-shrink: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-grow: 1;
         }
+        
+        /* 설명글 (2줄까지 안정적으로 노출되도록 인라인 클램프 가동) */
         .new-story-row .story-intro {
             font-size: 12px;
             color: #666;
             line-height: 1.4;
-            white-space: nowrap;
+            height: 2.8em;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 4px;
+            margin-bottom: 8px;
         }
 
         /* 캐릭터 공통 텍스트 정보 및 태그 칩 */
@@ -411,7 +424,7 @@
                     📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
                 </div>
 
-                <!-- 🛠️ 구조 개편: 직사각형 리스트 구조로 변신한 신작 구역 -->
+                <!-- ⚡ 신작 구역 (120px 확장 레이아웃) -->
                 <div class="section-title">방금 도착한 신작 소설 ⚡</div>
                 <div class="vertical-feed-wrapper" id="new-cards"></div>
 
@@ -450,12 +463,12 @@
     </div>
 
     <script>
-        // 임시 더미데이터에 기획 방향에 맞는 작가명(author) 필드 추가
+        // 더미 데이터
         const characterData = [
-            { id: 'office-gallery', name: '한도윤 팀장 (29)', author: '로맨스장인', intro: '"김 대리, 내 방으로 좀 오지?" 까칠한 냉미남 팀장.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남'] },
-            { id: 'fantasy-gallery', name: '에이든 (24)', author: '판타지마스터', intro: '"너, 이 세계의 사람이 아니군." 제복 입은 젊은 군인.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복'] },
-            { id: 'office-gallery', name: '연하남 서진우 (22)', author: '초코라떼', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 남친 할래요."', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남'] },
-            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', author: '운영진', intro: "플랫폼 첫 화면에 내 자식이 뜨다니! 감격의 눈물 주르륵.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출'] }
+            { id: 'office-gallery', name: '한도윤 팀장 (29)', author: '로맨스장인', intro: '"김 대리, 내 방으로 좀 오지?" 까칠하고 속을 알 수 없는 매력의 냉미남 팀장님과 짜릿한 비밀 사내 연애 스릴러 소설.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남', '#비밀연애'] },
+            { id: 'fantasy-gallery', name: '에이든 (24)', author: '판타지마스터_최강자', intro: '"너, 이 세계의 사람이 아니군." 제복을 입은 황실 소속 기사단 총사령관 젊은 군인 에이든과의 이세계 차원 이동 판타지.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복', '#차원이동'] },
+            { id: 'office-gallery', name: '연하남 서진우 (22)', author: '초코라떼', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 동생 말고 남친 할래요." 대학교 동아리에서 만난 거침없는 직진 연하남.', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남', '#연하소설'] },
+            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', author: '플랫폼운영진', intro: "플랫폼 첫 화면에 드디어 내 자식이 뜨다니! 베타 테스트 기념 신작 작가님들을 위한 특별 서포트 보너스 스토리.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출', '#베타기념'] }
         ];
 
         function shuffleArray(array) {
@@ -472,7 +485,7 @@
             const shuffledPopular = shuffleArray([...characterData]);
             const shuffledNew = shuffleArray([...characterData]);
 
-            // 1. 인기 피드 (가로 스크롤 - 기존 1:1 유지)
+            // 1. 인기 피드 (가로 스크롤)
             shuffledPopular.forEach(char => {
                 popularContainer.innerHTML += `
                     <div class="character-card" onclick="showGallery('${char.id}')">
@@ -490,17 +503,17 @@
                 `;
             });
 
-            // 2. 🛠️ 신작 피드 (요청하신 가로 분할 리스트 직사각형 구조로 빌드)
+            // 2. 🛠️ 신작 피드 (120px 썸네일 + @작가명 정렬 적용)
             shuffledNew.forEach(char => {
                 newContainer.innerHTML += `
                     <div class="new-story-row" onclick="showGallery('${char.id}')">
                         <div class="img-box-mini">
-                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/60?text=THUMB'">
+                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/120?text=THUMB'">
                         </div>
                         <div class="story-meta">
                             <div class="story-title-row">
                                 <span class="story-name">${char.name}</span>
-                                <span class="author-name">작가: ${char.author}</span>
+                                <span class="author-name">@${char.author}</span>
                             </div>
                             <div class="story-intro">${char.intro}</div>
                             <div class="tag-wings">
@@ -529,7 +542,6 @@
                 document.querySelector('.main-content').scrollTop = 0;
                 history.replaceState(null, '', '#' + galleryId);
                 
-                // 🛠️ 대화방 입장 시 하단 광고 레이아웃 숨김 처리 완료
                 document.getElementById('sticky-ad').style.display = 'none';
                 document.querySelector('.main-content').style.paddingBottom = '0';
             }
@@ -553,13 +565,11 @@
                 const selectedGallery = document.getElementById(galleryId);
                 if (selectedGallery) {
                     selectedGallery.style.display = 'block';
-                    // 대화방 해시 진입 시에도 광고 차단 방어막
                     document.getElementById('sticky-ad').style.display = 'none';
                     document.querySelector('.main-content').style.paddingBottom = '0';
                 }
             } else {
                 defaultMessage.style.display = 'flex';
-                // 홈 메인 피드로 복귀 시에만 하단 고정 광고 복구
                 document.getElementById('sticky-ad').style.display = 'flex';
                 document.querySelector('.main-content').style.paddingBottom = '50px';
                 buildMainFeeds();
