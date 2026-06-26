@@ -122,8 +122,8 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            /* 🔥 중요: 하단 고정 광고(50px)에 콘텐츠가 가려지지 않도록 패딩 추가 */
-            padding: 15px 0 65px 0; 
+            /* 하단 고정 광고(50px) 두께만큼 안전 여백 확보 */
+            padding: 15px 0 50px 0; 
             -webkit-overflow-scrolling: touch;
         }
 
@@ -160,7 +160,7 @@
             display: flex;
             gap: 12px;
             overflow-x: auto;
-            padding: 0 15px 20px 15px;
+            padding: 0 15px 25px 15px;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
         }
@@ -259,22 +259,33 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
-        /* 📌 [신규 추가] 화면 최하단 고정 스티키 광고 레이아웃 */
+        /* 📋 [신규 추가] 스크롤 끝 여백용 하단 푸터 (광고보다 조금 더 어두운 회색) */
+        footer {
+            background-color: #d8d8d8; 
+            color: #666;
+            padding: 30px 15px;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.6;
+            border-top: 1px solid #ccc;
+        }
+
+        /* 📌 [색상 수정] 화면 최하단 고정 스티키 광고 (상단과 깔맞춤) */
         .ad-sticky-footer {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 50px; /* 모바일 하단 광고 표준 규격 두께 */
-            background-color: #222222;
-            color: #ffffff;
+            height: 50px;
+            background-color: #e1e1e1; /* 라이트 그레이로 시선 강탈 방지 */
+            color: #666; /* 텍스트도 부드럽게 */
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 11px;
-            z-index: 999; /* 메인 콘텐츠보다는 위, 사이드바보다는 아래 */
-            border-top: 1px solid #333;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.03);
         }
 
         /* 대화방 스테이지 */
@@ -308,6 +319,7 @@
             <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 판타지 소설</a>
         </div>
 
+        <!-- 상단 광고 -->
         <div class="ad-header">
             여기에 구글 배너 광고가 게재됩니다 (헤더형 광고)
         </div>
@@ -328,6 +340,13 @@
 
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
                 <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
+
+                <!-- 📋 스크롤 끝에 정착할 푸터 영역 추가 -->
+                <footer>
+                    <p><strong>캐챗 플랫폼 (Beta)</strong></p>
+                    <p>이용약관 | 개인정보처리방침 | 고객센터</p>
+                    <p style="color: #888; font-size: 10px; margin-top: 5px;">© 2026 Cachatted. All rights reserved.</p>
+                </footer>
             </div>
 
             <div id="office-gallery" class="gallery-section">
@@ -346,8 +365,9 @@
             
         </div>
 
+        <!-- 하단 고정 광고 (상단 배너와 톤앤매너 매칭) -->
         <div class="ad-sticky-footer" id="sticky-ad">
-            📱 하단 상시 고정형 광고 영역 (수익 극대화 존)
+            여기에 구글 배너 광고가 게재됩니다 (하단 고정형 광고)
         </div>
 
     </div>
