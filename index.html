@@ -122,8 +122,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            /* 하단 고정 광고(50px) 두께만큼 안전 여백 확보 */
-            padding: 15px 0 50px 0; 
+            padding: 0 0 50px 0; /* 하단 고정 배너 공간 확보 */
             -webkit-overflow-scrolling: touch;
         }
 
@@ -131,6 +130,34 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+        }
+
+        /* 📋 [신규 추가] 최상단 직사각형 가이드 배너 (약 16:9 비율 대응) */
+        .guide-banner {
+            width: calc(100% - 30px);
+            margin: 15px 15px 20px 15px;
+            aspect-ratio: 16 / 9; /* 시야 방해를 막는 완벽한 직사각형 비율 */
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border-radius: 12px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+            cursor: pointer;
+        }
+        .guide-banner h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .guide-banner p {
+            margin: 0;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #e0e7ff;
         }
 
         /* 📺 무료 충전소 배너 */
@@ -259,26 +286,26 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
-        /* 📋 [신규 추가] 스크롤 끝 여백용 하단 푸터 (광고보다 조금 더 어두운 회색) */
+        /* 📋 [패딩 수정] 스크롤 끝 여백용 하단 푸터 (15px, 5px 압축형) */
         footer {
             background-color: #d8d8d8; 
             color: #666;
-            padding: 30px 15px;
+            padding: 15px 5px; /* 요구사항 반영 완료 */
             text-align: center;
             font-size: 11px;
             line-height: 1.6;
             border-top: 1px solid #ccc;
         }
 
-        /* 📌 [색상 수정] 화면 최하단 고정 스티키 광고 (상단과 깔맞춤) */
+        /* 화면 최하단 고정 스티키 광고 */
         .ad-sticky-footer {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
             height: 50px;
-            background-color: #e1e1e1; /* 라이트 그레이로 시선 강탈 방지 */
-            color: #666; /* 텍스트도 부드럽게 */
+            background-color: #e1e1e1;
+            color: #666;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -331,6 +358,15 @@
         <div class="main-content">
             
             <div id="default-message">
+                
+                <!-- 📋 [신규] 최상단 직사각형 플랫폼 가이드 및 이용약관 배너 -->
+                <div class="guide-banner" onclick="alert('이용약관 및 사용법 팝업이 구현될 예정입니다.')">
+                    <h3>📘 캐챗 200% 스마트하게 즐기기</h3>
+                    <p>• 매일 쏟아지는 신작 소설과 자유로운 대화 시스템<br>
+                       • 타인에게 불쾌감을 주는 채팅 시 이용 제한 조치 가능<br>
+                       • 터치하여 상세 이용약관 및 개인정보 규정을 확인하세요.</p>
+                </div>
+
                 <div class="reward-info">
                     📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
                 </div>
@@ -341,7 +377,7 @@
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
                 <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
 
-                <!-- 📋 스크롤 끝에 정착할 푸터 영역 추가 -->
+                <!-- 푸터 (여백 압축 버전) -->
                 <footer>
                     <p><strong>캐챗 플랫폼 (Beta)</strong></p>
                     <p>이용약관 | 개인정보처리방침 | 고객센터</p>
@@ -365,7 +401,7 @@
             
         </div>
 
-        <!-- 하단 고정 광고 (상단 배너와 톤앤매너 매칭) -->
+        <!-- 하단 고정 광고 -->
         <div class="ad-sticky-footer" id="sticky-ad">
             여기에 구글 배너 광고가 게재됩니다 (하단 고정형 광고)
         </div>
