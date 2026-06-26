@@ -18,10 +18,9 @@
         body {
             display: flex;
             flex-direction: column;
-            align-items: center; /* PC에서 볼 때 중앙 정렬 */
+            align-items: center; 
         }
 
-        /* 전체 컨테이너를 모바일 가로 맥스값으로 제한 (반응형 모바일 앱 느낌) */
         .app-container {
             width: 100%;
             max-width: 480px; 
@@ -122,7 +121,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            padding: 0 0 50px 0; /* 하단 고정 배너 공간 확보 */
+            padding: 0 0 50px 0; 
             -webkit-overflow-scrolling: touch;
         }
 
@@ -132,25 +131,24 @@
             width: 100%;
         }
 
-        /* 📋 [신규 추가] 최상단 직사각형 가이드 배너 (약 16:9 비율 대응) */
+        /* 📋 [개선] 시야 방해를 줄이기 위해 슬림하고 밀도 있게 변경한 가이드 배너 */
         .guide-banner {
             width: calc(100% - 30px);
-            margin: 15px 15px 20px 15px;
-            aspect-ratio: 16 / 9; /* 시야 방해를 막는 완벽한 직사각형 비율 */
+            margin: 15px 15px 15px 15px;
             background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
             border-radius: 12px;
             color: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 20px;
+            padding: 15px;
             box-sizing: border-box;
             box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
             cursor: pointer;
         }
         .guide-banner h3 {
-            margin: 0 0 8px 0;
-            font-size: 16px;
+            margin: 0 0 6px 0;
+            font-size: 15px;
             font-weight: bold;
         }
         .guide-banner p {
@@ -182,12 +180,13 @@
             color: #111;
         }
 
-        /* 가로 스크롤 스타일 */
+        /* 🛠️ [요청 반영] 마진 및 패딩 조절로 왼쪽 라인을 맞춘 가로 스크롤 */
         .horizontal-scroll-wrapper {
             display: flex;
             gap: 12px;
             overflow-x: auto;
-            padding: 0 15px 25px 15px;
+            margin-left: 15px; /* 왼쪽 여백 추가 */
+            padding: 0 15px 25px 0; /* 우측 끝 여백 확보 */
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
         }
@@ -270,7 +269,7 @@
             font-weight: 500;
         }
 
-        /* 세로 신작 피드 스타일 (유튜브 스타일) */
+        /* 세로 신작 피드 스타일 */
         .vertical-feed-wrapper {
             display: flex;
             flex-direction: column;
@@ -286,11 +285,11 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
-        /* 📋 [패딩 수정] 스크롤 끝 여백용 하단 푸터 (15px, 5px 압축형) */
+        /* 하단 푸터 (15px, 5px 압축형) */
         footer {
             background-color: #d8d8d8; 
             color: #666;
-            padding: 15px 5px; /* 요구사항 반영 완료 */
+            padding: 15px 5px; 
             text-align: center;
             font-size: 11px;
             line-height: 1.6;
@@ -359,7 +358,7 @@
             
             <div id="default-message">
                 
-                <!-- 📋 [신규] 최상단 직사각형 플랫폼 가이드 및 이용약관 배너 -->
+                <!-- 플랫폼 가이드 배너 -->
                 <div class="guide-banner" onclick="alert('이용약관 및 사용법 팝업이 구현될 예정입니다.')">
                     <h3>📘 캐챗 200% 스마트하게 즐기기</h3>
                     <p>• 매일 쏟아지는 신작 소설과 자유로운 대화 시스템<br>
@@ -375,9 +374,10 @@
                 <div class="vertical-feed-wrapper" id="new-cards"></div>
 
                 <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
+                <!-- 🛠️ 여백 보정 완료된 가로 스크롤 컴포넌트 -->
                 <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
 
-                <!-- 푸터 (여백 압축 버전) -->
+                <!-- 푸터 -->
                 <footer>
                     <p><strong>캐챗 플랫폼 (Beta)</strong></p>
                     <p>이용약관 | 개인정보처리방침 | 고객센터</p>
@@ -481,6 +481,10 @@
                 selectedGallery.style.display = 'block';
                 document.querySelector('.main-content').scrollTop = 0;
                 history.replaceState(null, '', '#' + galleryId);
+                
+                // 대화방 들어갈 때 하단 고정 광고 숨기기 (개선사항 2번 반영)
+                document.getElementById('sticky-ad').style.display = 'none';
+                document.querySelector('.main-content').style.paddingBottom = '0';
             }
             closeSidebar();
         }
@@ -500,9 +504,16 @@
                 const galleryId = hash.substring(1);
                 defaultMessage.style.display = 'none';
                 const selectedGallery = document.getElementById(galleryId);
-                if (selectedGallery) selectedGallery.style.display = 'block';
+                if (selectedGallery) {
+                    selectedGallery.style.display = 'block';
+                    document.getElementById('sticky-ad').style.display = 'none';
+                    document.querySelector('.main-content').style.paddingBottom = '0';
+                }
             } else {
                 defaultMessage.style.display = 'flex';
+                // 홈으로 돌아오면 하단 광고 다시 켜기
+                document.getElementById('sticky-ad').style.display = 'flex';
+                document.querySelector('.main-content').style.paddingBottom = '50px';
                 buildMainFeeds();
             }
         }
