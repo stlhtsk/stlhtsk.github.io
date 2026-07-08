@@ -3,385 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>캐챗 소설 플랫폼 (베타)</title>
-    <link rel="icon" href="파比콘.png" type="image/png" />
-    <style>
-        /* 기본 레이아웃 및 모바일 최적화 (최대 480px) */
-        html, body {
-            height: 100%;
-            margin: 0;
-            font-family: 'Malgun Gothic', Arial, sans-serif;
-            background-color: #f8f8f8;
-            color: #333;
-            overflow: hidden;
-        }
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center; 
-        }
-
-        .app-container {
-            width: 100%;
-            max-width: 480px; 
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            background-color: #ffffff;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            position: relative;
-        }
-
-        /* [상단 헤더] 구글 배너 광고 자리 */
-        .ad-header {
-            width: 100%;
-            height: 60px;
-            background-color: #e1e1e1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 11px;
-            color: #666;
-            border-bottom: 1px solid #ddd;
-            flex-shrink: 0;
-        }
-
-        header {
-            background-color: #ffffff;
-            padding: 12px;
-            text-align: center;
-            border-bottom: 1px solid #f0f0f0;
-            position: relative;
-            flex-shrink: 0;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 18px;
-            color: #111;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        /* 햄버거 메뉴 토글 버튼 */
-        .menu-toggle { display: none; }
-        .hamburger-icon {
-            display: block;
-            width: 24px;
-            height: 16px;
-            position: absolute;
-            top: 16px;
-            right: 15px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-        .hamburger-icon span {
-            display: block;
-            width: 100%;
-            height: 2.5px;
-            background-color: #333;
-            border-radius: 3px;
-            position: absolute;
-            left: 0;
-            transition: all 0.3s ease;
-        }
-        .hamburger-icon span:nth-child(1) { top: 0; }
-        .hamburger-icon span:nth-child(2) { top: 6px; }
-        .hamburger-icon span:nth-child(3) { top: 12px; }
-        
-        .menu-toggle:checked + .hamburger-icon span:nth-child(1) { transform: translateY(6px) rotate(-45deg); }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(2) { opacity: 0; }
-        .menu-toggle:checked + .hamburger-icon span:nth-child(3) { transform: translateY(-6px) rotate(45deg); }
-
-        /* 사이드바 */
-        .sidebar {
-            height: 100%;
-            width: 200px;
-            position: absolute;
-            top: 0;
-            right: -200px;
-            background-color: #222;
-            overflow-x: hidden;
-            transition: right 0.4s ease;
-            padding-top: 50px;
-            z-index: 1000;
-        }
-        .sidebar a.sidebar-link {
-            padding: 12px 20px;
-            text-decoration: none;
-            font-size: 14px;
-            color: #f1f1f1;
-            display: block;
-            border-bottom: 1px solid #333;
-        }
-        .menu-toggle:checked ~ .sidebar { right: 0; }
-
-        /* 메인 콘텐츠 스크롤 영역 */
-        .main-content {
-            flex-grow: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            padding: 0 0 50px 0; 
-            -webkit-overflow-scrolling: touch;
-        }
-
-        #default-message {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-
-        /* 플랫폼 가이드 배너 */
-        .guide-banner {
-            width: calc(100% - 30px);
-            margin: 15px 15px 15px 15px;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            border-radius: 12px;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 15px;
-            box-sizing: border-box;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
-            cursor: pointer;
-        }
-        .guide-banner h3 {
-            margin: 0 0 6px 0;
-            font-size: 15px;
-            font-weight: bold;
-        }
-        .guide-banner p {
-            margin: 0;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #e0e7ff;
-        }
-
-        /* 📺 무료 충전소 배너 */
-        .reward-info {
-            background: #eef2ff;
-            border: 1px solid #e0e7ff;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 12px;
-            color: #4f46e5;
-            margin: 0 15px 20px 15px;
-            line-height: 1.4;
-        }
-
-        /* 섹션 대제목 */
-        .section-title {
-            font-size: 16px;
-            font-weight: bold;
-            padding: 0 15px;
-            margin-bottom: 12px;
-            color: #111;
-        }
-
-        /* 인기 캐릭터 가로 스크롤 스타일 */
-        .horizontal-scroll-wrapper {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            margin-left: 15px; 
-            padding: 0 15px 25px 0; 
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-        .horizontal-scroll-wrapper::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* 공통 캐릭터 카드 기본 (가로 스크롤용) */
-        .character-card {
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-        .horizontal-scroll-wrapper .character-card {
-            flex: 0 0 160px;
-            scroll-snap-align: start;
-        }
-        .horizontal-scroll-wrapper .character-card .img-box {
-            width: 160px;
-            height: 160px;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #eaeaea;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-        .horizontal-scroll-wrapper .character-card .img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* 신작 소설 리스트 스타일 */
-        .vertical-feed-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            padding: 0 15px 25px 15px;
-        }
-        
-        .new-story-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            cursor: pointer;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #f1f3f5;
-        }
-        .new-story-row:last-child {
-            border-bottom: none;
-        }
-
-        /* 🛠️ [요청 반영] 썸네일 박스 크기 120 정사각형으로 대폭 확장 */
-        .new-story-row .img-box-mini {
-            width: 120px;
-            height: 120px;
-            flex-shrink: 0;
-            border-radius: 10px;
-            overflow: hidden;
-            background-color: #eaeaea;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        }
-        .new-story-row .img-box-mini img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* 오른쪽 메타 데이터 정렬 구역 */
-        .new-story-row .story-meta {
-            flex-grow: 1;
-            min-width: 0; 
-            display: flex;
-            flex-direction: column;
-            padding-top: 2px;
-        }
-        
-        /* 🛠️ [요청 반영] 작가 이름을 타이틀 우측에 자연스럽게 붙이는 래퍼 구조 */
-        .new-story-row .story-title-row {
-            display: flex;
-            align-items: center; /* 라인 밸런스 정렬 */
-            flex-wrap: nowrap;
-            width: 100%;
-            margin-bottom: 6px;
-        }
-        .new-story-row .story-name {
-            font-size: 15px;
-            font-weight: bold;
-            color: #111;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 70%; /* 닉네임 공간 보장을 위한 타이틀 폭 제한 */
-        }
-        /* 🛠️ [요청 반영] @작가이름 포맷팅 및 간격 최적화 */
-        .new-story-row .author-name {
-            font-size: 11px;
-            color: #888;
-            margin-left: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            flex-grow: 1;
-        }
-        
-        /* 설명글 (2줄까지 안정적으로 노출되도록 인라인 클램프 가동) */
-        .new-story-row .story-intro {
-            font-size: 12px;
-            color: #666;
-            line-height: 1.4;
-            height: 2.8em;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            margin-bottom: 8px;
-        }
-
-        /* 캐릭터 공통 텍스트 정보 및 태그 칩 */
-        .char-info-box {
-            margin-top: 8px;
-            padding: 0 2px;
-        }
-        .char-name {
-            font-size: 14px;
-            font-weight: bold;
-            color: #222;
-            margin-bottom: 2px;
-        }
-        .char-intro {
-            font-size: 11px;
-            color: #777;
-            line-height: 1.3;
-            height: 2.6em;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .tag-wings {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
-        .wing-tag {
-            background: #f1f3f5;
-            color: #495057;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-weight: 500;
-        }
-
-        /* 하단 푸터 (15px, 5px 압축형) */
-        footer {
-            background-color: #d8d8d8; 
-            color: #666;
-            padding: 15px 5px; 
-            text-align: center;
-            font-size: 11px;
-            line-height: 1.6;
-            border-top: 1px solid #ccc;
-        }
-
-        /* 화면 최하단 고정 스티키 광고 */
-        .ad-sticky-footer {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 50px;
-            background-color: #e1e1e1;
-            color: #666;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 11px;
-            z-index: 999;
-            border-top: 1px solid #ddd;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.03);
-        }
-
-        /* 대화방 스테이지 */
-        .gallery-section {
-            display: none;
-            padding: 15px;
-        }
-        .chat-box {
-            background: #f1f3f5;
-            border-radius: 12px;
-            min-height: 250px;
-            padding: 15px;
-            margin-top: 15px;
-            font-size: 13px;
-        }
-    </style>
+    <title>캐챗 플랫폼 (베타)</title>
+    <link rel="icon" href="파비콘.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -395,197 +19,1075 @@
         </label>
 
         <div class="sidebar" id="sidebar">
-            <a href="#" onclick="showGallery('office-gallery'); return false;" class="sidebar-link">👔 오피스 소설</a>
-            <a href="#" onclick="showGallery('fantasy-gallery'); return false;" class="sidebar-link">🌌 판타지 소설</a>
+            <div style="padding: 20px; border-bottom: 1px solid #4a90e2; text-align: center; color: #333;">
+                <div style="width: 60px; height: 60px; background: #555; border-radius: 50%; margin: 0 auto 10px; overflow: hidden;">
+                    <img id="sidebar-pic" src="BYU-25.png" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div id="sidebar-name" style="font-size: 16px; font-weight: bold;">웹소설매니아 님</div>
+                <div style="color: #4a90e2; margin-top: 5px; font-weight: bold; font-size: 14px;">보유 톡: 🫧 <span id="my-token-display">999</span></div>
+            </div>
+
+            <div id="sidebar-chat-menus" style="display: none;">
+                <a href="#" onclick="startNewChat(); return false;" class="sidebar-link">💬 새채팅</a>
+                <a href="#" onclick="toggleUserNote(); return false;" class="sidebar-link">📝 유저노트</a>
+                <div id="user-note-container" class="sidebar-expand-box" style="display: none;">
+                    <textarea id="user-note-textarea" maxlength="2000" placeholder="여기에 메모를 작성하세요 (최대 2000자)..."></textarea>
+                </div>
+                <a href="#" onclick="openImageGallery(); return false;" class="sidebar-link">🖼️ 이미지</a>
+            </div>
+
+            <a href="#" onclick="openStoreModal(); return false;" class="sidebar-link">💎 톡 충전하기 (스토어)</a>            
+            <a href="#" onclick="openEditProfileModal(); return false;" class="sidebar-link">⚙️ 내 프로필 수정</a>
+            
+            <a href="#" onclick="openNoticeModal(); return false;" class="sidebar-link">📢 공지사항 (커뮤니티)</a>
+            <a href="#" onclick="openTermsModal(); return false;" class="sidebar-link">📜 이용 약관 및 정책</a>
+            
+            <a href="#" onclick="openLedgerModal(); return false;" class="sidebar-link">📊 투명한 운영 리포트</a>
+            <a href="#" onclick="openCSModal(); return false;" class="sidebar-link" style="border-bottom: 1px solid #4a90e2;">🎧 고객 센터 / 문의</a>
+            <a href="#" onclick="handleSupabaseLogout(); return false;" class="sidebar-link" style="color: #ff6b81;">🚪 로그아웃</a>
         </div>
 
-        <!-- 상단 광고 -->
         <div class="ad-header">
             여기에 구글 배너 광고가 게재됩니다 (헤더형 광고)
         </div>
 
-        <header>
-            <h1 id="main-title" onclick="goHome()">캐챗 베타</h1>
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 0 15px;">
+            <div style="width: 24px;"></div>
+            <h1 id="main-title" onclick="switchTab('home')" style="margin: 0; flex: 1; text-align: center;">캐챗 베타</h1>
+            <span id="search-icon" onclick="openSearchPopup()" style="font-size: 20px; cursor: pointer; color: #333; z-index: 100; transition: opacity 0.2s;">🔍</span>
         </header>
 
-        <div class="main-content">
+        <div class="main-content" id="main-scroll-area">
             
-            <div id="default-message">
+            <div id="ptr-indicator" style="display: none; text-align: center; padding: 15px; color: #aaa; font-size: 13px; font-weight: bold;"></div>
+                <div id="default-message">
+                    <!-- 1. 상단 배너 (캐챗 즐기기) -->
+                    <div class="guide-banner" onclick="alert('이용약관 및 사용법 팝업이 구현될 예정입니다.')">
+                        <h3>📘 캐챗 200% 스마트하게 즐기기</h3>
+                        <p>• 매일 쏟아지는 신규 작품과 자유로운 대화 시스템<br>
+                        • 타인에게 불쾌감을 주는 채팅 시 이용 제한 조치 가능<br>
+                        • 터치하여 상세 이용약관 및 개인정보 규정을 확인하세요.</p>
+                    </div>
+
+                    <!-- 2. 무료 충전소 배너 -->
+                    <div class="reward-info" onclick="openAdRewardModal()" style="cursor: pointer;">
+                        📺 <strong>30초 무료 충전소</strong> (클릭하여 🫧 3톡 받기)
+                    </div>
+
+                    <!-- 3. 내가 찜한 작품들 -->
+                    <div class="section-title" style="margin-top: 10px;">❤️ 내가 찜한 작품들</div>
+                    <div class="horizontal-scroll-wrapper sub-tag-scroll" id="favorite-cards"></div>
+                    
+                    <!-- 4. 실시간 업로드 -->
+                    <div class="section-title" style="margin-top: 15px;">실시간 업로드! ⚡</div>
+                    <div class="realtime-grid-container" id="realtime-cards"></div>
+                    
+                    <!-- 성인 연령 인증 모달창 (화면엔 안 보이고 숨겨져 있는 요소) -->
+                    <div id="adult-auth-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 5000; justify-content: center; align-items: center; color: #333;">
+                        <div style="background: #fff; width: 85%; max-width: 320px; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                            <div style="font-size: 40px; margin-bottom: 10px;">🔞</div>
+                            <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #111;">성인 연령 인증</h3>
+                            <p style="font-size: 13px; color: #666; line-height: 1.5; margin: 0 0 20px 0; word-break: keep-all;">
+                                이 콘텐츠는 만 19세 미만의 청소년이 이용할 수 없습니다.<br>인증 후 성인 전용 작품 화면으로 전환됩니다.
+                            </p>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="closeAdultAuthModal()" style="flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #555; font-size: 14px;">취소</button>
+                                <button onclick="completeAdultAuth()" style="flex: 1; padding: 12px; background: #ff6b81; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; font-size: 14px;">인증 완료</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 여백 및 성인물 토글 버튼 (기존 기능 유지) -->
+                    <div style="height: 120px; width: 100%; background: transparent; flex-shrink: 0;"></div>
+                    <button id="adult-toggle-btn" onclick="toggleAdultContent()" style="display: flex; position: fixed; bottom: 125px; right: 25px; width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 2px solid #2ecc71; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 900; justify-content: center; align-items: center; transition: 0.2s;">
+                        💚
+                    </button>
+
+                <!-- <div class="section-title">방금 막 태어난 세계 🌱</div>
+                <div class="vertical-feed-wrapper" id="pure-new-cards"></div>
+
+                <div class="section-title">나의 첫 번째 독자가 되어줘! 💌</div>
+                <div class="horizontal-scroll-wrapper sub-tag-scroll" id="first-reader-cards"></div>
+
+                <div class="section-title">오늘의 급상승 픽 🚀</div>
+                <div class="horizontal-scroll-wrapper sub-tag-scroll" id="surging-cards"></div>
+
+                <div class="section-title">장르별 작품 추천 🗂️</div>
+                <div class="genre-grid-container">
+                    <div class="genre-grid-item" onclick="openRankingView('로맨스판타지')">
+                        <span class="genre-emoji">👑</span><span class="genre-name">로맨스판타지</span>
+                    </div>
+                    <div class="genre-grid-item" onclick="openRankingView('현대로맨스')">
+                        <span class="genre-emoji">👔</span><span class="genre-name">현대로맨스</span>
+                    </div>
+                    <div class="genre-grid-item" onclick="openRankingView('판타지')">
+                        <span class="genre-emoji">⚔️</span><span class="genre-name">판타지</span>
+                    </div>
+                    <div class="genre-grid-item" onclick="openRankingView('학원 / 청춘')">
+                        <span class="genre-emoji">🏫</span><span class="genre-name">학원 / 청춘</span>
+                    </div>
+                    <div class="genre-grid-item" onclick="openRankingView('스릴러 / 미스터리')">
+                        <span class="genre-emoji">🕵️</span><span class="genre-name">스릴러 / 추리</span>
+                    </div>
+                    <div class="genre-grid-item adult-genre-item" onclick="checkAdultAndOpenRanking('성인 (19+)')">
+                        <span class="genre-emoji">🔞</span><span class="genre-name" id="adult-genre-text">성인 카테고리 (19+)</span>
+                    </div>
+                </div> -->
+
+                <div id="adult-auth-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 5000; justify-content: center; align-items: center; color: #333;">
+                    <div style="background: #fff; width: 85%; max-width: 320px; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🔞</div>
+                        <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #111;">성인 연령 인증</h3>
+                        <p style="font-size: 13px; color: #666; line-height: 1.5; margin: 0 0 20px 0; word-break: keep-all;">
+                            이 콘텐츠는 만 19세 미만의 청소년이 이용할 수 없습니다.<br>인증 후 성인 전용 작품 화면으로 전환됩니다.
+                        </p>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="closeAdultAuthModal()" style="flex: 1; padding: 12px; background: #eee; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #555; font-size: 14px;">취소</button>
+                            <button onclick="completeAdultAuth()" style="flex: 1; padding: 12px; background: #ff6b81; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; font-size: 14px;">인증 완료</button>
+                        </div>
+                    </div>
+                </div>
                 
-                <!-- 플랫폼 가이드 배너 -->
-                <div class="guide-banner" onclick="alert('이용약관 및 사용법 팝업이 구현될 예정입니다.')">
-                    <h3>📘 캐챗 200% 스마트하게 즐기기</h3>
-                    <p>• 매일 쏟아지는 신작 소설과 자유로운 대화 시스템<br>
-                       • 타인에게 불쾌감을 주는 채팅 시 이용 제한 조치 가능<br>
-                       • 터치하여 상세 이용약관 및 개인정보 규정을 확인하세요.</p>
-                </div>
-
-                <div class="reward-info">
-                    📺 <strong>30초 무료 충전소</strong> (보상형 광고 연동 영역)
-                </div>
-
-                <!-- ⚡ 신작 구역 (120px 확장 레이아웃) -->
-                <div class="section-title">방금 도착한 신작 소설 ⚡</div>
-                <div class="vertical-feed-wrapper" id="new-cards"></div>
-
-                <div class="section-title">지금 인기 있는 캐릭터 🔥</div>
-                <div class="horizontal-scroll-wrapper" id="popular-cards"></div>
-
-                <!-- 푸터 -->
-                <footer>
-                    <p><strong>캐챗 플랫폼 (Beta)</strong></p>
-                    <p>이용약관 | 개인정보처리방침 | 고객센터</p>
-                    <p style="color: #888; font-size: 10px; margin-top: 5px;">© 2026 Cachatted. All rights reserved.</p>
-                </footer>
+                <div style="height: 120px; width: 100%; background: transparent; flex-shrink: 0;"></div>
+                <button id="adult-toggle-btn" onclick="toggleAdultContent()" style="display: flex; position: fixed; bottom: 125px; right: 25px; width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 2px solid #2ecc71; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15); z-index: 900; justify-content: center; align-items: center; transition: 0.2s;">
+                    💚
+                </button>
             </div>
 
-            <div id="office-gallery" class="gallery-section">
-                <h2>한도윤 팀장 대화방</h2>
-                <div class="chat-box">
-                    (여기에 채팅 UI가 깔끔하게 들어갈 예정입니다.)
+            <div id="subscribe-view" style="display: none; padding: 20px; padding-bottom: 80px; color: #fff;">
+                <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 22px; color: #333;">🔔 내 구독함</h2>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                     <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-1')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333; position: relative;">
+                            <img src="BYU-3.png" onerror="this.src='BYU-4.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span style="position: absolute; top: 8px; right: 8px; background: #ff6b81; width: 10px; height: 10px; border-radius: 50%;"></span>
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">한도윤 팀장</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@로맨스장인</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 1.2k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-3')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-12.png" onerror="this.src='BYU-7.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">서진우</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@초코라떼</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 890</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-2')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-7.png" onerror="this.src='BYU-8.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">에이든 총사령관</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@판타지마스터</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 3.1k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-4')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333; position: relative;">
+                            <img src="BYU-1.png" onerror="this.src='BYU-10.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span style="position: absolute; top: 8px; right: 8px; background: #ff6b81; width: 10px; height: 10px; border-radius: 50%;"></span>
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">플랫폼 운영진</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@공지사항</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 550</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-2')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-9.png" onerror="this.src='BYU-11.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">백도현 선배</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@캠퍼스무드</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 2.4k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="grid-column: span 2; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 15px; margin: 8px 0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                            <img src="BYU-13.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #444;">
+                            <div>
+                                <div style="font-weight: bold; font-size: 14px; color: #fff;">로맨스장인</div>
+                                <div style="font-size: 11px; color: #888; margin-top: 2px;">2시간 전</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 13px; color: #ddd; line-height: 1.5; margin-bottom: 12px;">
+                            안녕하세요 독자 여러분! 다음 주 업데이트 예정인 한도윤 팀장님 특별 외전 일러스트 스케치를 살짝 공개합니다. 😆<br>밤새면서 열심히 그렸어요! 많은 기대 부탁드려요!
+                        </div>
+                        <div style="width: 100%; height: 160px; background: #2c2c2c; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 12px;">
+                            <img src="BYU-14.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                        </div>
+                        <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 13px; color: #aaa;">
+                            <span style="cursor: pointer;">❤️ 좋아요 284</span>
+                            <span style="cursor: pointer;">💬 댓글 32</span>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-2')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-17.png" onerror="this.src='BYU-15.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">마법사 엘리안</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@별빛마법</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 930</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-3')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-22.png" onerror="this.src='BYU-21.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">소꿉친구 강민호</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@동네친구</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 1.8k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-1')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-23.png" onerror="this.src='BYU-18.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">옆집 아이돌</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@시크릿</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 4.2k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;" onclick="showGallery('char-2')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333;">
+                            <img src="BYU-24.png" onerror="this.src='BYU-17.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">흑막 공작님</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@로판정석</span>
+                                <span style="font-size: 12px; color: #ff6b81;">❤️ 2.9k</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div id="fantasy-gallery" class="gallery-section">
-                <h2>에이든 대화방</h2>
-                <div class="chat-box">
-                    (여기에 채팅 UI가 깔끔하게 들어갈 예정입니다.)
+            <div id="ranking-view" style="display: none; padding: 20px; padding-bottom: 120px; box-sizing: border-box; background-color: #f8f8f8; min-height: 100%;">
+                <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                    <button onclick="document.getElementById('nav-home').classList.remove('active'); switchTab('home');" style="background: none; border: none; font-size: 24px; font-weight: bold; cursor: pointer; padding: 0 10px 0 0; color: #333;">←</button>
+                    <h2 id="ranking-genre-title" style="margin: 0; font-size: 22px; color: #333;">장르 랭킹</h2>
+                </div>
+                <div style="font-size: 12px; color: #888; margin-bottom: 20px; margin-left: 34px;">(매일 17:00마다 초기화돼요!)</div>
+                
+                <div id="ranking-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                </div>
+            </div>
+
+            <div id="my-view" style="display: none; padding: 20px; padding-bottom: 120px; height: 100%; box-sizing: border-box; background-color: #f8f8f8; overflow-y: auto;">
+                <div style="text-align: center; margin-top: 10px; margin-bottom: 20px;">
+                    <div style="width: 85px; height: 85px; background: #555; border-radius: 50%; margin: 0 auto 12px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+                        <img id="my-view-pic" src="BYU-25.png" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div id="my-view-name" style="font-size: 18px; font-weight: bold; color: #111;">웹소설매니아 님</div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <div id="my-view-intro" style="background: #ffffff; border: 1px solid #eef0f2; padding: 14px 16px; border-radius: 12px; font-size: 13px; color: #555; line-height: 1.5; box-shadow: 0 2px 6px rgba(0,0,0,0.02); word-break: keep-all;">
+                        💬 안녕하세요! 독창적인 세계관과 매력적인 캐릭터를 집필하고 있는 크리에이터입니다. 재미있는 스토리로 찾아뵐게요. 구독과 좋아요는 큰 힘이 됩니다! ✨
+                    </div>
+                </div>
+
+                <button onclick="openCreateModal()" style="width: 100%; background: #4a90e2; color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(74,144,226,0.25); margin-bottom: 30px; transition: background 0.2s;" onmouseover="this.style.background='#357abd'" onmouseout="this.style.background='#4a90e2'">
+                    <span style="font-size: 16px;">➕</span> 새 캐릭터 만들기
+                </button>
+
+                <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;">
+                    ✍️ 내가 만든 캐릭터 <span style="font-size: 13px; color: #888; font-weight: normal;">(2)</span>
+                </div>
+
+                <div id="my-character-list" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 8px rgba(0,0,0,0.05);" onclick="showGallery('char-4')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333; position: relative;">
+                            <img src="BYU-1.png" onerror="this.src='BYU-25.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span style="position: absolute; top: 8px; left: 8px; background: #4a90e2; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: bold;">공개중</span>
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">신규 제작자 캐릭터</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 11px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">💬 대화 2.4k</span>
+                                <span style="font-size: 11px; color: #ff6b81;">❤️ 550</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #222; border-radius: 12px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 8px rgba(0,0,0,0.05);" onclick="showGallery('char-3')">
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #333; position: relative;">
+                            <img src="BYU-12.png" onerror="this.src='BYU-25.png'" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span style="position: absolute; top: 8px; left: 8px; background: #ee5253; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: bold;">비공개</span>
+                        </div>
+                        <div style="padding: 12px;">
+                            <div style="font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">연하남 서진우 (임시)</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 11px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">💬 대화 0</span>
+                                <span style="font-size: 11px; color: #ff6b81;">❤️ 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; color: #333;">
+                <div class="profile-card" style="background: #fff; width: 90%; max-width: 360px; border-radius: 15px; overflow: hidden; position: relative; box-sizing: border-box; display: flex; flex-direction: column; max-height: 90vh;">
+                    
+                    <div id="modal-main-layer" class="modal-view-layer" style="overflow-y: auto;">
+                        <button onclick="closeProfile()" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.4); border: none; color: #fff; font-size: 24px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 10; display: flex; justify-content: center; align-items: center;">×</button>
+                        
+                        <div style="width: 100%; aspect-ratio: 1/1; background: #eee; flex-shrink: 0;">
+                            <img id="modal-img" src="BYU-26.png" alt="프로필" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        
+                        <div style="padding: 20px; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <h3 id="modal-name" style="margin: 0; font-size: 22px; font-weight: bold; color: #000;"></h3>
+                                <button id="like-btn" onclick="toggleLike()" style="background: none; border: none; font-size: 26px; cursor: pointer; color: #ccc; transition: 0.2s;">🤍</button>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <span id="modal-genre" style="display: inline-block; background: #222; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-right: 8px;">장르</span>
+                                <span id="modal-tags" style="display: inline-block;"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+                                <img src="BYU-29.png" alt="제작자프사" style="width: 30px; height: 30px; border-radius: 50%; background: #ccc; object-fit: cover;">
+                                <div>
+                                    <div id="modal-author" style="color: #444; font-size: 14px; font-weight: bold;"></div>
+                                    <div id="modal-date" style="color: #999; font-size: 11px; margin-top: 2px;"></div>
+                                </div>
+                            </div>
+                            
+                            <p id="modal-intro" style="font-size: 14px; color: #444; line-height: 1.5; margin-bottom: 20px; word-break: keep-all;"></p>
+                            
+                            <div style="border-radius: 10px; overflow: hidden; margin-bottom: 15px; border: 1px solid #eee;">
+                                <div style="background: #f8f8f8; padding: 12px; display: flex; flex-direction: column; gap: 5px;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="font-size: 12px; font-weight: bold; color: #ff6b81;">👑 베스트 댓글</span>
+                                        <span style="font-size: 11px; color: #aaa;">❤️ 152</span>
+                                    </div>
+                                    <div style="font-size: 13px; color: #333;">진짜 설정 대박이에요! 오늘 밤 새면서 대화 달립니다 ㅠㅠ!!</div>
+                                </div>
+                                <button onclick="openCommentLayer()" style="width: 100%; background: #f0f0f0; color: #555; border: none; border-top: 1px solid #ddd; padding: 10px; font-weight: bold; font-size: 13px; cursor: pointer;">댓글 더보기 💬</button>
+                            </div>
+                            
+                            <button id="modal-start-btn" onclick="enterChatRoom()" style="width: 100%; background: #4a90e2; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;">채팅 시작하기</button>
+                        </div>
+                    </div>
+
+                    <div id="modal-comment-layer" class="modal-view-layer" style="display: none;">
+                        <div style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                            <button onclick="closeCommentLayer()" style="background: none; border: none; font-size: 20px; color: #333; cursor: pointer; padding: 0;">←</button>
+                            <h3 style="margin: 0; flex: 1; text-align: center; font-size: 16px; font-weight: bold;">댓글</h3>
+                            <div style="width: 20px;"></div>
+                        </div>
+                        
+                        <div id="full-comment-list" style="flex: 1; overflow-y: auto; padding: 15px; background: #fff;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+                                <img src="BYU-5.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div style="flex: 1;">
+                                    <div style="font-size: 13px; font-weight: bold; color: #333;">@lovereader_99</div>
+                                    <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.4;">진짜 설정 대박이에요! 오늘 밤 새면서 대화 달립니다 ㅠㅠ!!</div>
+                                    <div style="font-size: 11px; color: #aaa; margin-top: 6px;">2시간 전 · ❤️ 152</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+                                <img src="BYU-14.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <div style="flex: 1;">
+                                    <div style="font-size: 13px; font-weight: bold; color: #333;">@과제하기싫다</div>
+                                    <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.4;">이런 갓캐를 왜 이제야 알았지... 작가님 일러스트도 너무 제 취향이에요.</div>
+                                    <div style="font-size: 11px; color: #aaa; margin-top: 6px;">5시간 전 · ❤️ 89</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 12px 15px; border-top: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="new-comment" class="safe-comment-input" 
+                                    placeholder="댓글을 입력하세요..." 
+                                    onfocus="this.placeholder='타인에게 부적절한 내용을 게시할 경우 제재 조치될 수 있습니다.'" 
+                                    onblur="this.placeholder='댓글을 입력하세요...'"
+                                    style="flex: 1; padding: 12px; border-radius: 20px; border: 1px solid #ddd; background: #f9f9f9; color: #333; outline: none; font-size: 13px;" 
+                                    onkeydown="if(event.key==='Enter') addComment()">
+                                <button onclick="addComment()" style="background: #ff6b81; color: #fff; border: none; padding: 0 16px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px;">등록</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        <div id="chat-gallery" class="gallery-section">
+            <div class="chat-header">
+                <div class="chat-title-area">
+                    <button class="back-btn" onclick="closeChat()">←</button>
+                    <h2 id="chat-title">대화방</h2>
+                </div>
+                <!-- 👇 id를 부여하고 찌그러짐 방지(flex-shrink: 0)를 추가했어요 👇 -->
+                <div id="chat-header-controls" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+                    <button id="chat-header-search-btn" onclick="toggleChatSearch()" style="background: none; border: none; font-size: 13px; font-weight: bold; color: #333; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0;">
+                        <span>🔍</span> 채팅 검색
+                    </button>
+                    <!-- 👇 클릭 시 이용내역이 뜨도록 onclick과 cursor:pointer 추가 👇 -->
+                    <div class="goods-display" id="token-display" onclick="openTokenHistoryModal()" style="cursor: pointer;">🫧 999 톡</div>
+                </div>
+            </div>
+                
+                <div id="chat-search-container" style="display: none; padding: 10px 15px; border-bottom: 1px solid #eee; background: #fff; gap: 8px; align-items: center; flex-shrink: 0;">
+                    <input type="text" id="chat-search-input" placeholder="대화 단어 검색..." onkeydown="if(event.key==='Enter') executeChatSearch()" style="flex: 1; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none;">
+                    <button onclick="executeChatSearch()" style="background: #4a90e2; color: white; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 13px; font-weight: bold;">이동</button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                </div>
+                <div class="chat-input-row">
+                    <textarea id="chat-input" placeholder="메시지를 입력하세요... (Shift+Enter로 줄바꿈)" onkeydown="handleChatInput(event)" oninput="autoResizeTextarea(this)"></textarea>
+                    <button onclick="sendMessage()">전송</button>
                 </div>
             </div>
             
-        </div>
+        </div> 
+        
+        <nav class="bottom-nav" id="bottom-nav" style="display: flex;">
+            <a href="#" onclick="switchTab('home'); return false;" class="nav-item active" id="nav-home">🏠 홈</a>
+            <a href="#" onclick="switchTab('subscribe'); return false;" class="nav-item" id="nav-subscribe">🔔 구독함</a>
+            <a href="#" onclick="switchTab('my'); return false;" class="nav-item" id="nav-my">👤 MY</a>
+        </nav>
 
-        <!-- 하단 고정 광고 -->
         <div class="ad-sticky-footer" id="sticky-ad">
             여기에 구글 배너 광고가 게재됩니다 (하단 고정형 광고)
         </div>
 
+    </div> 
+    
+    <div id="create-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3500; justify-content: center; align-items: center;">
+        <div style="background: #fff; width: 90%; max-width: 400px; height: 85vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">새 캐릭터 만들기 <span id="create-step-indicator" style="color: #4a90e2; font-size: 14px; margin-left: 5px;">(1/3)</span></h3>
+                <button onclick="closeCreateModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
+
+            <div style="flex: 1; overflow-y: auto; padding: 20px; background: #f8f8f8;">
+                <div id="create-step-1" class="create-step">
+                    <div class="input-group">
+                        <label>대표 이미지</label>
+                        <div style="width: 100px; height: 100px; background: #eaeaea; border-radius: 12px; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px dashed #ccc; margin: 0 auto 10px;">
+                            <span style="font-size: 24px; color: #999;">📷</span>
+                        </div>
+                        <div style="text-align: center; font-size: 11px; color: #888;">터치하여 이미지 업로드</div>
+                    </div>
+                    <div class="input-group">
+                        <label>캐릭터 이름 (제목)</label>
+                        <input type="text" placeholder="예: 한도윤 팀장 (29)">
+                    </div>
+                    <div class="input-group">
+                        <label>간단한 한줄 소개</label>
+                        <input type="text" placeholder="예: 까칠하고 속을 알 수 없는 매력의 냉미남">
+                    </div>
+                </div>
+
+                <div id="create-step-2" class="create-step" style="display: none;">
+                    <div class="input-group">
+                        <label>코어 프롬프트 
+                            <span style="font-size:11px; font-weight:normal; color:#888;">
+                                (최대 5만 자) <span id="core-prompt-count" style="color: #4a90e2; font-weight: bold;">0</span> / 50,000
+                            </span>
+                        </label>
+                        <textarea id="core-prompt" oninput="handleCorePromptInput(this)" placeholder="캐릭터의 성격, 배경 설정, 말투, 세계관 등을 상세히 적어주세요. (5만 자 제한으로 나중에 더 똑똑한 Pro 모델을 부드럽게 연동할 수 있어요!)" maxlength="50000" style="min-height: 180px; overflow-y: hidden;"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>캐릭터 첫인사 (오프닝 메시지) 
+                            <span style="font-size:11px; font-weight:normal; color:#888;">(독자가 채팅방 입장 시 처음 보게 될 세계관/상황/대사)</span>
+                            <span style="font-size:11px; font-weight:normal; color:#4a90e2; float:right;"><span id="first-msg-count">0</span> / 5,000</span>
+                        </label>
+                        <textarea id="first-message-input" maxlength="5000" oninput="updateRehearsalFirstMessage(this)" placeholder="예: (어두운 골목길, 누군가 내 앞을 가로막는다.) &quot;여긴 네가 올 곳이 아닌데.&quot;" style="min-height: 80px; border: 1px solid #ddd; border-radius: 8px; padding: 12px; width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; resize: none;"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>갤러리 이미지 <span style="font-size:11px; font-weight:normal; color:#888;">(최대 30장) <span id="img-upload-count">0</span>/30</span></label>
+                        <div class="img-upload-grid" id="img-upload-grid">
+                            <div class="img-upload-btn" onclick="addCharacterImage()">
+                                <span style="font-size: 24px; color: #aaa;">+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>캐릭터 대화 리허설 <span style="font-size:11px; font-weight:normal; color:#888;">(설정한 첫인사 확인 및 티키타카 테스트)</span></label>
+                        <div class="mini-chat-ui">
+                            <div class="chat-header" style="padding: 10px 15px; border-bottom: 1px solid #eee;">
+                                <div style="font-weight: bold; font-size: 14px; color: #111;">리허설 대화방</div>
+                                <div class="goods-display" style="font-size: 11px; padding: 4px 10px;">🫧 999 톡</div>
+                            </div>
+                            <div id="rehearsal-messages" class="chat-messages" style="height: 250px; background: #fff; padding: 15px;">
+                                <div class="msg system">제작자 리허설 모드입니다. 캐릭터의 반응을 테스트해보세요.</div>
+                                <div id="rehearsal-first-msg" class="msg bot" style="display: none; white-space: pre-wrap;"></div>
+                            </div>
+                            <div class="chat-input-row" style="padding: 10px; border-top: 1px solid #eee; background: #fff;">
+                                <input type="text" id="rehearsal-input" placeholder="테스트 메시지를 입력..." maxlength="5000" onkeydown="if(event.key==='Enter') sendRehearsalMessage()">
+                                <button onclick="sendRehearsalMessage()">전송</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="create-step-3" class="create-step" style="display: none;">
+                    <div class="input-group">
+                        <label>연령 제한</label>
+                        <div style="display: flex; gap: 15px; margin-top: 5px;">
+                            <label style="font-weight: normal; font-size: 14px; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="age-limit" value="all" checked> 💚 전체이용가
+                            </label>
+                            <label style="font-weight: normal; font-size: 14px; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="age-limit" value="adult"> 🔞 19+ 성인작
+                            </label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>장르 선택</label>
+                        <select>
+                            <option>로맨스판타지</option>
+                            <option>현대로맨스</option>
+                            <option>판타지</option>
+                            <option>학원 / 청춘</option>
+                            <option>스릴러 / 미스터리</option>
+                            <option>기타 / 자유</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>태그 작성 <span style="font-size:11px; font-weight:normal; color:#888;">(단어 입력 후 스페이스바 또는 엔터)</span></label>
+                        <div id="tag-input-wrapper" class="tag-input-container">
+                            <input type="text" id="tag-input" placeholder="예: 집착남" onkeydown="handleTagInput(event)">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>공개 설정</label>
+                        <div style="display: flex; gap: 15px; margin-top: 5px;">
+                            <label style="font-weight: normal; font-size: 14px; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="is-public" value="public" checked> 공개
+                            </label>
+                            <label style="font-weight: normal; font-size: 14px; display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="is-public" value="private"> 비공개
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 15px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 10px; flex-shrink: 0;">
+                <button id="create-prev-btn" onclick="prevCreateStep()" style="flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #333; font-weight: bold; cursor: pointer; display: none;">이전</button>
+                <button id="create-next-btn" onclick="nextCreateStep()" style="flex: 2; padding: 12px; border-radius: 8px; border: none; background: #4a90e2; color: #fff; font-weight: bold; cursor: pointer;">다음</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="search-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; justify-content: center; align-items: start; padding-top: 80px;">
+        <div style="background: #222; width: 90%; max-width: 400px; padding: 20px; border-radius: 12px; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+            <button onclick="document.getElementById('search-popup').style.display='none'" style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: #aaa; font-size: 24px; cursor: pointer;">×</button>
+            <h3 style="margin-top: 0; margin-bottom: 15px; color: #fff; font-size: 18px;">통합 검색</h3>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" placeholder="작품명, 작가, 태그를 입력하세요..." style="flex: 1; padding: 12px; border-radius: 8px; border: none; outline: none; font-size: 14px; background: #333; color: #fff;">
+                <button style="background: #ff6b81; color: #fff; border: none; padding: 0 18px; border-radius: 8px; cursor: pointer; font-weight: bold;" onclick="alert('검색 엔진 연동 준비 중입니다!')">검색</button>
+            </div>
+            <div style="margin-top: 15px; font-size: 12px; color: #888;">
+                추천 검색어: <span style="color: #4a90e2; margin-left: 5px; cursor: pointer;">#집착남</span> <span style="color: #4a90e2; margin-left: 5px; cursor: pointer;">#회귀물</span>
+            </div>
+        </div>
     </div>
 
-    <script>
-        // 더미 데이터
-        const characterData = [
-            { id: 'office-gallery', name: '한도윤 팀장 (29)', author: '로맨스장인', intro: '"김 대리, 내 방으로 좀 오지?" 까칠하고 속을 알 수 없는 매력의 냉미남 팀장님과 짜릿한 비밀 사내 연애 스릴러 소설.', img: 'LWH-3.png', tags: ['#오피스', '#까칠남', '#비밀연애'] },
-            { id: 'fantasy-gallery', name: '에이든 (24)', author: '판타지마스터_최강자', intro: '"너, 이 세계의 사람이 아니군." 제복을 입은 황실 소속 기사단 총사령관 젊은 군인 에이든과의 이세계 차원 이동 판타지.', img: 'LWH-7.png', tags: ['#판타지', '#군인제복', '#차원이동'] },
-            { id: 'office-gallery', name: '연하남 서진우 (22)', author: '초코라떼', intro: '"누나, 왜 자꾸 동생 취급해요? 나 이제 동생 말고 남친 할래요." 대학교 동아리에서 만난 거침없는 직진 연하남.', img: 'LWH-12.png', tags: ['#직진연하', '#댕댕남', '#연하소설'] },
-            { id: 'fantasy-gallery', name: '신규 제작자 캐릭터 (20)', author: '플랫폼운영진', intro: "플랫폼 첫 화면에 드디어 내 자식이 뜨다니! 베타 테스트 기념 신작 작가님들을 위한 특별 서포트 보너스 스토리.", img: 'LWH-1.png', tags: ['#신작응원', '#하꼬구출', '#베타기념'] }
-        ];
+    <div id="image-gallery-modal" class="gallery-modal" style="display: none;" onclick="if(event.target === this) closeImageGallery()">        
+        <div class="gallery-modal-content">
+            <div class="gallery-header">
+                <h3>🖼️ 수집된 일러스트</h3>
+                <button onclick="closeImageGallery()">×</button>
+            </div>
+            <p style="padding: 0 15px; font-size: 12px; color: #666; margin-bottom: 5px;">
+                대화 중 특정 감정이나 상황을 이끌어내면 잠금 해제됩니다.
+            </p>
+            <div class="gallery-grid" id="gallery-grid">
+            </div>
+        </div>
+    </div>
 
-        function shuffleArray(array) {
-            return array.sort(() => Math.random() - 0.5);
-        }
+    <div id="fullscreen-image-viewer" class="fullscreen-viewer" style="display: none;" onclick="closeFullImage()">
+        <img id="full-size-img" src="" alt="확대 이미지">
+    </div>
 
-        function buildMainFeeds() {
-            const popularContainer = document.getElementById('popular-cards');
-            const newContainer = document.getElementById('new-cards');
+    <div id="edit-profile-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3500; justify-content: center; align-items: center;">
+        <div style="background: #fff; width: 90%; max-width: 350px; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">내 프로필 수정</h3>
+                <button onclick="closeEditProfileModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
+            <div style="padding: 20px; background: #f8f8f8;">
+                <div class="input-group" style="text-align: center;">
+                    <label>프로필 사진 변경</label>
+                    <div style="width: 80px; height: 80px; margin: 0 auto 10px; position: relative; cursor: pointer;" onclick="changeProfilePic()">
+                        <img id="edit-profile-pic-preview" src="BYU-25.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid #ddd;">
+                        <div style="position: absolute; bottom: 0; right: 0; background: #4a90e2; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 12px; border: 2px solid #fff;">📷</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>닉네임 <span style="font-size:11px; color:#888;">(최대 10자)</span></label>
+                    <input type="text" id="edit-profile-name" maxlength="10" placeholder="닉네임을 입력하세요">
+                </div>
+                <div class="input-group">
+                    <label>소개 <span style="font-size:11px; color:#888;">(최대 500자)</span></label>
+                    <textarea id="edit-profile-intro" maxlength="500" placeholder="자신을 소개해 주세요" style="min-height: 100px; resize: none; font-family: inherit; font-size: 13px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; width: 100%; box-sizing: border-box;"></textarea>
+                </div>
+            </div>
+            <div style="padding: 15px; background: #fff; border-top: 1px solid #eee; display: flex;">
+                <button onclick="saveProfile()" style="width: 100%; padding: 14px; border-radius: 8px; border: none; background: #4a90e2; color: #fff; font-weight: bold; cursor: pointer; font-size: 15px;">저장하기</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="store-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; justify-content: center; align-items: center;">
+        <div style="background: #f8f8f8; width: 90%; max-width: 400px; height: 80vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">💎 톡 충전소</h3>
+                <button onclick="closeStoreModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
+            <div style="padding: 15px; text-align: center; background: #fff; border-bottom: 1px solid #eee; flex-shrink: 0;">
+                <div style="font-size: 13px; color: #666; margin-bottom: 5px;">현재 보유 톡 <span style="font-size: 11px; color: #aaa; margin-left: 5px;">(톡 평균 단가 약 27.2원)</span></div>
+                <div style="font-size: 24px; font-weight: bold; color: #4a90e2;">🫧 <span id="store-current-tokens">0</span></div>
+            </div>
+            <div style="flex: 1; overflow-y: auto; padding: 15px;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <div class="store-item">
+                        <div class="store-icon">🫧</div>
+                        <div class="store-token-amount">30 톡</div>
+                        <div class="store-bonus"><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 33원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(30, 1000)">₩ 1,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">🫧</div>
+                        <div class="store-token-amount">100 톡</div>
+                        <div class="store-bonus">+ 보너스 10 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 30원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(100, 3000)">₩ 3,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">🫧</div>
+                        <div class="store-token-amount">175 톡</div>
+                        <div class="store-bonus">+ 보너스 25 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 29원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(175, 5000)">₩ 5,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">🫧</div>
+                        <div class="store-token-amount">290 톡</div>
+                        <div class="store-bonus">+ 보너스 50 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 28원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(290, 8000)">₩ 8,000</button>
+                    </div>
+                    <div class="store-item best">
+                        <div class="store-badge">BEST 추천</div>
+                        <div class="store-icon">💎</div>
+                        <div class="store-token-amount">380 톡</div>
+                        <div class="store-bonus">+ 보너스 80 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 26원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(380, 10000)">₩ 10,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">💎</div>
+                        <div class="store-token-amount">580 톡</div>
+                        <div class="store-bonus">+ 보너스 130 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 26원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(580, 15000)">₩ 15,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">💎</div>
+                        <div class="store-token-amount">800 톡</div>
+                        <div class="store-bonus">+ 보너스 200 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 25원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(800, 20000)">₩ 20,000</button>
+                    </div>
+                    <div class="store-item">
+                        <div class="store-icon">👑</div>
+                        <div class="store-token-amount">1,250 톡</div>
+                        <div class="store-bonus">+ 보너스 350 톡<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 24원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(1250, 30000)">₩ 30,000</button>
+                    </div>
+                    <div class="store-item" style="grid-column: span 2;">
+                        <div class="store-icon">👑</div>
+                        <div class="store-token-amount">2,200 톡</div>
+                        <div class="store-bonus">+ 보너스 700 톡 (최대 혜택!)<br><span style="font-size:10px; color:#aaa; font-weight:normal;">(1톡당 약 23원)</span></div>
+                        <button class="store-btn" onclick="buyTokens(2200, 50000)">₩ 50,000</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="ledger-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; justify-content: center; align-items: center;">
+        <div style="background: #f8f8f8; width: 90%; max-width: 400px; height: 80vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">📊 투명한 운영 리포트</h3>
+                <button onclick="closeLedgerModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
             
-            popularContainer.innerHTML = '';
-            newContainer.innerHTML = '';
-
-            const shuffledPopular = shuffleArray([...characterData]);
-            const shuffledNew = shuffleArray([...characterData]);
-
-            // 1. 인기 피드 (가로 스크롤)
-            shuffledPopular.forEach(char => {
-                popularContainer.innerHTML += `
-                    <div class="character-card" onclick="showGallery('${char.id}')">
-                        <div class="img-box">
-                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/160?text=IMG'">
+            <div style="flex: 1; overflow-y: auto; padding: 20px;">
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; padding: 15px; margin-bottom: 20px;">
+                    <div class="ledger-row" style="padding: 5px 0;">
+                        <span class="ledger-label">총 수익</span>
+                        <span class="ledger-value revenue" id="ledger-total-revenue">₩ 0</span>
+                    </div>
+                    <div class="ledger-row" style="padding: 5px 0;">
+                        <span class="ledger-label">총 지출</span>
+                        <span class="ledger-value expense" id="ledger-total-expense">₩ 0</span>
+                    </div>
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ddd;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-size: 12px; color: #666;">마진율</span>
+                            <span style="font-size: 14px; font-weight: bold; color: #111;" id="ledger-margin-percent">0%</span>
                         </div>
-                        <div class="char-info-box">
-                            <div class="char-name">${char.name}</div>
-                            <div class="char-intro">${char.intro}</div>
-                            <div class="tag-wings">
-                                ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
+                        <div style="width: 100%; height: 8px; background: #eee; border-radius: 4px; overflow: hidden;">
+                            <div id="ledger-progress-bar" style="width: 0%; height: 100%; background: #4a90e2; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="font-size: 14px; font-weight: bold; color: #111; margin-bottom: 10px;">상세 내역</div>
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; overflow: hidden;">
+                    <div class="ledger-row" style="background: #fdfdfd;">
+                        <span class="ledger-label">💎 톡 결제 수익</span>
+                        <span class="ledger-value revenue" id="val-revenue-tokens">+ ₩ 0</span>
+                    </div>
+                    <div class="ledger-row" style="background: #fdfdfd;">
+                        <span class="ledger-label">📺 광고 수익</span>
+                        <span class="ledger-value revenue" id="val-revenue-ads">+ ₩ 0</span>
+                    </div>
+                    <div class="ledger-row" style="background: #fdfdfd;">
+                        <span class="ledger-label">🤖 AI API 사용료 (지출)</span>
+                        <span class="ledger-value expense" id="val-expense-api">- ₩ 0</span>
+                    </div>
+                    <div class="ledger-row" style="background: #fdfdfd;">
+                        <span class="ledger-label">💾 클라우드/DB 유지비 (지출)</span>
+                        <span class="ledger-value expense" id="val-expense-server">- ₩ 0</span>
+                    </div>
+                </div>
+
+                <div style="font-size: 14px; font-weight: bold; color: #111; margin: 25px 0 10px 0;">월별 비교 리포트</div>
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; padding: 15px; display: flex; justify-content: space-between; align-items: flex-end; height: 140px; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;">
+                        <div style="display: flex; gap: 6px; align-items: flex-end; height: 90px;">
+                            <div style="width: 22px; background: #fffacd; height: 60%; border-radius: 4px 4px 0 0;"></div>
+                            <div style="width: 22px; background: #87ceeb; height: 90%; border-radius: 4px 4px 0 0;"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-top: 8px; font-weight: bold;">수익</div>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;">
+                        <div style="display: flex; gap: 6px; align-items: flex-end; height: 90px;">
+                            <div style="width: 22px; background: #fffacd; height: 40%; border-radius: 4px 4px 0 0;"></div>
+                            <div style="width: 22px; background: #87ceeb; height: 75%; border-radius: 4px 4px 0 0;"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-top: 8px; font-weight: bold;">지출</div>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;">
+                        <div style="display: flex; gap: 6px; align-items: flex-end; height: 90px;">
+                            <div style="width: 22px; background: #fffacd; height: 30%; border-radius: 4px 4px 0 0;"></div>
+                            <div style="width: 22px; background: #87ceeb; height: 50%; border-radius: 4px 4px 0 0;"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-top: 8px; font-weight: bold;">마진</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 15px; margin-top: 12px; font-size: 11px; color: #666;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background: #fffacd; border-radius: 3px;"></span> 저번달
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background: #87ceeb; border-radius: 3px;"></span> 이번달
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="terms-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; justify-content: center; align-items: center;">
+        <div style="background: #f8f8f8; width: 90%; max-width: 400px; height: 80vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">📜 이용 약관 및 정책</h3>
+                <button onclick="closeTermsModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
+            
+            <div style="flex: 1; padding: 15px; overflow-y: auto; background-color: #f1f3f5;">
+                <div class="terms-grid">
+                    <div class="terms-card">
+                        <div class="terms-card-header" onclick="toggleTermsCard(this)">
+                            <h4>🔒 개인정보 처리방침</h4>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="terms-card-body">
+                            <iframe src="https://heyblooming1700.github.io/PrivacyPolicy.html"></iframe>
+                            <a href="https://heyblooming1700.github.io/PrivacyPolicy.html" target="_blank" class="external-link-btn">새 창에서 크게 보기 ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="terms-card">
+                        <div class="terms-card-header" onclick="toggleTermsCard(this)">
+                            <h4>📝 블루밍챗 서비스 이용약관</h4>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="terms-card-body">
+                            <div class="terms-text-content">
+                                <strong>제1조 (환영합니다!)</strong><br>
+                                본 약관은 hey.blooming1700@gmail.com이 제공하는 블루밍챗 서비스의 이용 조건과 회원님들의 권리, 의무를 안내하기 위해 만들어졌어요. 서비스를 이용하시는 모든 분은 이 약관에 동의한 것으로 간주됩니다.<br><br>
+                                <strong>제2조 (당사 저작권)</strong><br>
+                                블루밍챗 서비스의 코드, 디자인, 상표 등의 저작권 및 소유권은 hey.blooming1700@gmail.com에게 있어요!<br>
+                                다만, 회원님이 직접 작성하신 캐릭터 프롬프트, 세계관 설정, 업로드한 일러스트의 저작권은 당연히 창작자 본인에게 있습니다.<br><br>
+                                <strong>제3조 (재화 '톡' 이용 안내)</strong><br>
+                                서비스 내에서 사용되는 '톡'은 디지털 재화로, 충전 후 대화 시스템을 이용할 때 소모됩니다.<br>
+                                디지털 재화의 특성상 이미 구매하여 사용했거나 지급이 완료된 '톡'은 변심으로 인한 환불이 어려워요. 만약 시스템 오류 등으로 '톡'이 잘못 차감되었다면 언제든지 메일(hey.blooming1700@gmail.com)이나 고객센터로 연락해 주세요! 확인 후 바로 복구해 드릴게요.<br><br>
+                                <strong>제4조 (이것만은 지켜주세요!)</strong><br>
+                                모두가 즐겁고 안전하게 서비스를 이용할 수 있도록 아래 행위는 금지됩니다.<br>
+                                · 타인에게 심한 불쾌감, 의도적인 시스템 오류 악용 및 도배 행위<br>
+                                · 불법적인 방법으로 재화를 조작하려는 시도<br>
+                                · 허가되지 않은 2차 창작, 도용, 카피 행위<br>
+                                · 실제 인물(연예인, 가족, 친구 등)을 이용해 캐릭터 및 프롬프트 제작<br>
+                                위 규칙을 위반할 경우, 별도의 경고 없이 서비스 이용이 제한되거나 계정이 정지될 수 있습니다.<br><br>
+                                <strong>제5조 (문의 및 소통)</strong><br>
+                                블루밍챗은 유저 여러분과 함께 만들어가는 베타 서비스입니다. 이용 중 불편한 점, 버그 제보, 혹은 제안하고 싶은 기능이 있다면 언제든 고객센터 및 hey.blooming1700@gmail.com으로 편하게 메일 보내주세요!
                             </div>
                         </div>
                     </div>
-                `;
-            });
 
-            // 2. 🛠️ 신작 피드 (120px 썸네일 + @작가명 정렬 적용)
-            shuffledNew.forEach(char => {
-                newContainer.innerHTML += `
-                    <div class="new-story-row" onclick="showGallery('${char.id}')">
-                        <div class="img-box-mini">
-                            <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/120?text=THUMB'">
+                    <div class="terms-card">
+                        <div class="terms-card-header" onclick="toggleTermsCard(this)">
+                            <h4>🛡️ 청소년 보호 정책</h4>
+                            <span class="arrow">▼</span>
                         </div>
-                        <div class="story-meta">
-                            <div class="story-title-row">
-                                <span class="story-name">${char.name}</span>
-                                <span class="author-name">@${char.author}</span>
-                            </div>
-                            <div class="story-intro">${char.intro}</div>
-                            <div class="tag-wings">
-                                ${char.tags.map(t => `<span class="wing-tag">${t}</span>`).join('')}
+                        <div class="terms-card-body">
+                            <div class="terms-text-content">
+                                블루밍챗은 다양한 연령대의 유저분들이 함께 이용하는 공간인 만큼, 청소년 회원들이 유해한 콘텐츠에 노출되지 않도록 아래와 같은 청소년 보호 정책을 시행하고 있어요.<br><br>
+                                <strong>1. 성인 콘텐츠(성인작) 이용 제한</strong><br>
+                                · 노골적인 성적 표현, 잔인한 묘사, 폭력적인 내용이 포함된 작품(성인작)은 청소년 회원들의 접근이 엄격히 제한됩니다.<br>
+                                · 성인 전용 콘텐츠를 이용하거나 대화방에 입장하기 위해서는 관련 법령에 따른 시스템적 인증(연령 확인 등)을 반드시 완료해야 합니다.<br><br>
+                                <strong>2. 유해 콘텐츠 모니터링 및 신고</strong><br>
+                                · 전체이용가 작품이나 공개된 커뮤니티 영역에 부적절한 유해물(음란물, 욕설, 자살/자해 조장 등)을 게시하는 행위는 절대 금지됩니다.<br>
+                                · 유저분들이 유해 콘텐츠를 발견했을 때 바로 알릴 수 있도록 신고 기능을 운영하고 있으며, 신고된 캐릭터나 댓글은 개발자가 신속하게 확인하여 비공개 및 삭제 조치합니다.<br><br>
+                                <strong>3. 위반 시 조치 사항</strong><br>
+                                · 청소년에게 유해한 콘텐츠를 의도적으로 유포하거나, 나이를 속이고 성인 전용 서비스에 접근하려는 시도가 적발될 경우, 별도의 경고 없이 계정이 영구 정지될 수 있습니다.<br><br>
+                                <strong>4. 청소년 보호 책임자</strong><br>
+                                블루밍챗은 청소년 보호를 위해 상시 귀를 열고 있습니다. 관련 문의나 제보는 언제든 hey.blooming1700@gmail.com으로 보내주세요!
                             </div>
                         </div>
                     </div>
-                `;
-            });
-        }
+                </div>
+            </div>
+        </div>
+    </div>
 
-        function goHome() {
-            if (window.location.hash === '') return;
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-            closeSidebar();
-            displayContentBasedOnHash();
-        }
-
-        function showGallery(galleryId) {
-            document.querySelectorAll('.gallery-section').forEach(section => section.style.display = 'none');
-            document.getElementById('default-message').style.display = 'none';
-
-            const selectedGallery = document.getElementById(galleryId);
-            if (selectedGallery) {
-                selectedGallery.style.display = 'block';
-                document.querySelector('.main-content').scrollTop = 0;
-                history.replaceState(null, '', '#' + galleryId);
+    <div id="notice-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; justify-content: center; align-items: center;">
+        <div style="background: #f1f3f5; width: 90%; max-width: 400px; height: 85vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            
+            <div id="notice-main-layer" class="modal-view-layer" style="background: transparent;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                    <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">📢 공지사항 (커뮤니티)</h3>
+                    <button onclick="closeNoticeModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+                </div>
                 
-                document.getElementById('sticky-ad').style.display = 'none';
-                document.querySelector('.main-content').style.paddingBottom = '0';
-            }
-            closeSidebar();
-        }
+                <div style="flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 15px;">
+                    <div class="community-post">
+                        <div class="community-header">
+                            <img src="BYU-1.png" alt="관리자">
+                            <div>
+                                <div class="name">플랫폼운영진 <span style="font-size: 10px; color: #fff; background: #ff6b81; padding: 2px 6px; border-radius: 10px; margin-left: 4px;">공식</span></div>
+                                <div class="date">1시간 전</div>
+                            </div>
+                        </div>
+                        <div class="community-body">
+                            안녕하세요 독자 여러분! 👋<br>
+                            캐챗의 대화 퀄리티를 한층 더 끌어올리기 위해, 기억력과 디테일한 연출이 강화된 <strong>'Pro 챗 모드'</strong> 도입을 기획하고 있습니다.<br><br>
+                            다만 Pro 모드는 AI 서버 비용이 높아 1회 대화당 소모되는 톡이 더 많아질 수 있는데요. 유저분들의 솔직한 의견이 궁금합니다!
+                        </div>
+                        <div class="community-poll">
+                            <div class="poll-item" onclick="votePoll(this, 78)">
+                                <div class="poll-fill" style="width: 0%;"></div>
+                                <div class="poll-label">👍 찬성! 톡을 더 쓰더라도 고퀄리티 대화 환영!</div>
+                                <div class="poll-percent"></div>
+                            </div>
+                            <div class="poll-item" onclick="votePoll(this, 22)">
+                                <div class="poll-fill" style="width: 0%;"></div>
+                                <div class="poll-label">👎 반대! 지금 모델도 충분해요, 가성비가 최고!</div>
+                                <div class="poll-percent"></div>
+                            </div>
+                            <div style="font-size: 11px; color: #888; text-align: right; margin-top: 8px;">842명 투표 참여</div>
+                        </div>
+                        <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 13px; color: #888; border-top: 1px solid #f1f3f5; padding-top: 10px;">
+                            <span style="cursor: pointer;">❤️ 좋아요 156</span>
+                            <span style="cursor: pointer;" onclick="openNoticeCommentLayer()">💬 댓글 42</span>
+                        </div>
+                    </div>
 
-        function closeSidebar() {
-            menuToggle.checked = false;
-            document.getElementById('sidebar').style.right = '-200px';
-        }
+                    <div class="community-post">
+                        <div class="community-header">
+                            <img src="BYU-1.png" alt="관리자">
+                            <div>
+                                <div class="name">플랫폼운영진 <span style="font-size: 10px; color: #fff; background: #ff6b81; padding: 2px 6px; border-radius: 10px; margin-left: 4px;">공식</span></div>
+                                <div class="date">어제</div>
+                            </div>
+                        </div>
+                        <div class="community-body" style="margin-bottom: 0;">
+                            <strong>🛠️ [업데이트] 자잘한 버그 수정 및 개선 안내</strong><br><br>
+                            - 코어 프롬프트 5만 자 작성 시 글자 수가 겹치던 UI 버그를 고쳤습니다.<br>
+                            - 대화방에서 이미지를 불러올 때 말풍선 밖으로 튀어나가는 현상을 수정했습니다.<br>
+                            - 마이페이지 내 프로필 수정 기능이 정상적으로 실시간 반영되도록 개선했습니다.<br><br>
+                            항상 캐챗을 이용해 주셔서 감사합니다! 버그 제보는 언제든 고객센터로 남겨주세요. 😆
+                        </div>
+                        <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 13px; color: #888; border-top: 1px solid #f1f3f5; padding-top: 10px;">
+                            <span style="cursor: pointer;">❤️ 좋아요 312</span>
+                            <span style="cursor: pointer;" onclick="openNoticeCommentLayer()">💬 댓글 18</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        function displayContentBasedOnHash() {
-            const defaultMessage = document.getElementById('default-message');
-            const hash = window.location.hash;
+            <div id="notice-comment-layer" class="modal-view-layer" style="display: none; background: #fff;">
+                <div style="display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                    <button onclick="closeNoticeCommentLayer()" style="background: none; border: none; font-size: 20px; color: #333; cursor: pointer; padding: 0;">←</button>
+                    <h3 style="margin: 0; flex: 1; text-align: center; font-size: 16px; font-weight: bold;">댓글</h3>
+                    <div style="width: 20px;"></div>
+                </div>
+                
+                <div id="notice-comment-list" style="flex: 1; overflow-y: auto; padding: 15px; background: #fff;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+                        <img src="BYU-5.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <div style="font-size: 13px; font-weight: bold; color: #333;">@웹소설매니아</div>
+                            <div style="font-size: 13px; color: #555; margin-top: 4px; line-height: 1.4;">Pro 모드 도입되면 당장 결제할게요! 너무 기대됩니다 ㅠㅠ</div>
+                            <div style="font-size: 11px; color: #aaa; margin-top: 6px;">1시간 전 · ❤️ 42</div>
+                        </div>
+                    </div>
+                </div>
 
-            document.querySelectorAll('.gallery-section').forEach(section => section.style.display = 'none');
+                <div style="padding: 12px 15px; border-top: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="new-notice-comment" class="safe-comment-input" 
+                            placeholder="댓글을 입력하세요..." 
+                            style="flex: 1; padding: 12px; border-radius: 20px; border: 1px solid #ddd; background: #f9f9f9; color: #333; outline: none; font-size: 13px;" 
+                            onkeydown="if(event.key==='Enter') addNoticeComment()">
+                        <button onclick="addNoticeComment()" style="background: #ff6b81; color: #fff; border: none; padding: 0 16px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px;">등록</button>
+                    </div>
+                </div>
+            </div>
 
-            if (hash) {
-                const galleryId = hash.substring(1);
-                defaultMessage.style.display = 'none';
-                const selectedGallery = document.getElementById(galleryId);
-                if (selectedGallery) {
-                    selectedGallery.style.display = 'block';
-                    document.getElementById('sticky-ad').style.display = 'none';
-                    document.querySelector('.main-content').style.paddingBottom = '0';
-                }
-            } else {
-                defaultMessage.style.display = 'flex';
-                document.getElementById('sticky-ad').style.display = 'flex';
-                document.querySelector('.main-content').style.paddingBottom = '50px';
-                buildMainFeeds();
-            }
-        }
+        </div>
+    </div>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            displayContentBasedOnHash();
-        });
+    <div id="cs-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 5000; justify-content: center; align-items: center;">
+        <div style="background: #fff; width: 90%; max-width: 350px; border-radius: 16px; padding: 24px; text-align: center; position: relative;">
+            <button onclick="closeCSModal()" style="position: absolute; top: 12px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #aaa;">×</button>
+            <div style="font-size: 40px; margin-bottom: 10px;">🎧</div>
+            <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #111;">무엇을 도와드릴까요?</h3>
+            <p style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 20px;">
+                버그 제보, 환불 문의, 기능 제안 등 어떤 의견이든 환영합니다! 아래 이메일로 편하게 연락주세요.
+            </p>
+            <div style="background: #f1f3f5; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; color: #4a90e2; margin-bottom: 15px; user-select: all;">
+                hey.blooming1700@gmail.com
+            </div>
+            <button onclick="startAdminChat()" style="width: 100%; padding: 14px; background: #4a90e2; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; font-size: 14px; margin-bottom: 10px;">💬 1:1 실시간 채팅으로 문의하기</button>
+        </div>
+    </div>
 
-        window.addEventListener('hashchange', displayContentBasedOnHash);
+    <div id="ad-reward-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 6000; justify-content: center; align-items: center; color: #fff;">
+        <div style="text-align: center;">
+            <div id="ad-loading-spinner" class="spinner" style="width: 40px; height: 40px; border-width: 4px; margin-bottom: 15px;"></div>
+            <h3 id="ad-reward-text" style="margin: 0; font-size: 16px; font-weight: bold;">광고를 시청하는 중입니다...</h3>
+        </div>
+    </div>
+    
+    <div id="token-history-modal" class="profile-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 5500; justify-content: center; align-items: center;">
+        <div style="background: #f8f8f8; width: 90%; max-width: 400px; height: 75vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; flex-shrink: 0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: bold; color: #111;">🧾 톡 이용 내역</h3>
+                <button onclick="closeTokenHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 0;">×</button>
+            </div>
+            
+            <div style="flex: 1; overflow-y: auto; padding: 15px;">
+                
+                <!-- 1. 획득 내역 상자 -->
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; margin-bottom: 15px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
+                    <div style="background: #eef2ff; padding: 10px 15px; font-weight: bold; font-size: 13px; color: #4f46e5; border-bottom: 1px solid #e0e7ff;">📥 획득 내역</div>
+                    <div style="padding: 12px 15px; font-size: 13px; display: flex; justify-content: space-between; border-bottom: 1px solid #f1f3f5;">
+                        <span style="color: #555;">[광고 보상] 무료 충전소 시청</span>
+                        <span style="font-weight: bold; color: #4a90e2;">+ 3 톡</span>
+                    </div>
+                    <div style="padding: 12px 15px; font-size: 13px; display: flex; justify-content: space-between;">
+                        <span style="color: #555;">[이벤트] 신규 가입 축하 지급</span>
+                        <span style="font-weight: bold; color: #4a90e2;">+ 10 톡</span>
+                    </div>
+                </div>
 
-        const menuToggle = document.getElementById('menu-toggle');
-        menuToggle.addEventListener('change', () => {
-            document.getElementById('sidebar').style.right = menuToggle.checked ? '0' : '-200px';
-        });
-    </script>
+                <!-- 2. 사용 내역 상자 -->
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; margin-bottom: 15px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
+                    <div style="background: #fff0f2; padding: 10px 15px; font-weight: bold; font-size: 13px; color: #ff6b81; border-bottom: 1px solid #ffe3e8;">📤 사용 내역</div>
+                    <div style="padding: 12px 15px; font-size: 13px; display: flex; justify-content: space-between; border-bottom: 1px solid #f1f3f5;">
+                        <span style="color: #555;">[대화] 한도윤 팀장 (29)</span>
+                        <span style="font-weight: bold; color: #ff6b81;">- 1 톡</span>
+                    </div>
+                    <div style="padding: 12px 15px; font-size: 13px; display: flex; justify-content: space-between;">
+                        <span style="color: #555;">[대화] 에이든 (24)</span>
+                        <span style="font-weight: bold; color: #ff6b81;">- 5 톡</span>
+                    </div>
+                </div>
+
+                <!-- 3. 구매 내역 상자 -->
+                <div style="background: #fff; border-radius: 12px; border: 1px solid #eee; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
+                    <div style="background: #fdf5e6; padding: 10px 15px; font-weight: bold; font-size: 13px; color: #f39c12; border-bottom: 1px solid #faedd4;">💎 구매 내역</div>
+                    <div style="padding: 12px 15px; font-size: 13px; display: flex; justify-content: space-between;">
+                        <span style="color: #555;">[스토어] 100 톡 충전</span>
+                        <span style="font-weight: bold; color: #f39c12;">+ 100 톡</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="login-auth-modal" style="display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; justify-content: center; align-items: center; color: #333;">
+        <div style="background: #fff; width: 85%; max-width: 340px; border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+            <div style="font-size: 40px; margin-bottom: 10px;">🔑</div>
+            <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #111;">캐챗 제작자 로그인</h3>
+            <p style="font-size: 12px; color: #888; line-height: 1.5; margin: 0 0 20px 0; word-break: keep-all;">
+                현재 RLS 보안이 적용되어 있습니다.<br>생성 및 피드 연동을 위해 더미 유저로 로그인해 주세요.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                <input type="email" id="auth-email" placeholder="더미 이메일 (예: test1@cachat.com)" onkeydown="if(event.key==='Enter') handleSupabaseLogin()" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; box-sizing: border-box; outline: none;">
+                <input type="password" id="auth-password" placeholder="비밀번호" onkeydown="if(event.key==='Enter') handleSupabaseLogin()" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; box-sizing: border-box; outline: none;">
+            </div>
+            <button onclick="handleSupabaseLogin()" style="width: 100%; padding: 14px; background: #4a90e2; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; font-size: 14px;">로그인하고 시작하기</button>
+            
+            <div style="margin-top: 15px; text-align: center;">
+                <p style="font-size: 12px; color: #888; margin-bottom: 10px;">또는 SNS 계정으로 로그인</p>
+                <button onclick="handleGoogleLogin()" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px; background-color: #ffffff; color: #1f1f1f; border: 1px solid #747775; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; gap: 10px; transition: 0.2s;" onmouseover="this.style.backgroundColor='#f8f8f8'" onmouseout="this.style.backgroundColor='#ffffff'">
+                    <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/web-24dp/logo_googleg_24dp.png" alt="Google 로고" style="width: 18px; height: 18px;">
+                    구글 계정으로 로그인
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
 </body>
 </html>
