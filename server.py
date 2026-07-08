@@ -1,17 +1,26 @@
 import os
+from dotenv import load_dotenv  # 💡 .env 파일을 읽어오기 위한 라이브러리 추가
 from google import genai
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from supabase import create_client, Client
 
-# 1. Supabase(DB) 연결
-SUPABASE_URL = "https://jxnzgrixkizhoafacuuu.supabase.co"
-SUPABASE_KEY = "sb_secret_klhq6VOCRVOyHVjfXrC0XQ_Wd-Pn_Eb"
+# ==========================================
+# 🔐 [보안 강화] 환경 변수(.env) 로드 세팅
+# ==========================================
+load_dotenv()  # 같은 폴더에 있는 .env 파일의 값을 시스템으로 불러옵니다.
+
+# 시스템에 등록된 환경 변수에서 키 값들을 쏙쏙 가져옵니다.
+SUPABASE_URL = os.environ.get("SUPABASE_URL")
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY")
+
+# 1. Supabase(DB) 연결 (가져온 변수 적용)
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-# 2. 제미나이 클라이언트 세팅 (Sung-eun님의 API 키를 넣어주세요)
-client = genai.Client(api_key="AQ.Ab8RN6LfDdOKlssLvvPS8Umap-xDs9SK60KH7Rh15neXxfzh0A")
+# 2. 제미나이 클라이언트 세팅 (가져온 변수 적용)
+client = genai.Client(api_key=GEMINI_KEY)
 
 # 5. 웹 서버 가동
 app = FastAPI()
@@ -24,7 +33,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 💡 [변경점 1] 프론트엔드에서 성인 방 여부(is_adult)를 함께 받도록 양식 확장
+# 💡 프론트엔드에서 성인 방 여부(is_adult)를 함께 받도록 양식 확장
 class ChatRequest(BaseModel):
     char_id: str
     message: str
@@ -50,7 +59,7 @@ async def chat_with_character(data: ChatRequest):
         print(f"❌ DB 조회 실패: {db_err}")
         core_prompt = "당신의 이름은 서진우이고 22세 대학생입니다."
 
-    # 💡 [변경점 2] 수위별로 AI 출력 지침 뼈대 분리
+    # 💡 수위별로 AI 출력 지침 뼈대 분리
     if is_adult:
         # 🔥 성인(19+) 작품 전용 뼈대 지침
         system_instruction_rule = f"""
@@ -69,7 +78,7 @@ async def chat_with_character(data: ChatRequest):
         {core_prompt}
         
         [대화 출력 절대 규칙 - 전체이용가 모드]
-        - 당신은 일반 라이트노벨 또는 웹소설을 집필하는 전문 작га입니다.
+        - 당신은 일반 라이트노벨 또는 웹소설을 집필하는 전문 작가입니다.
         - 대사는 쌍따옴표("대사"), 행동 및 주변 상황 묘사는 별표(*묘사*) 서식을 사용하십시오.
         - 노골적인 성적 표현이나 과도하게 강압적인 묘사는 엄격히 금지하며, 애절함과 서사 중심의 감정선으로 대화를 이끌어가십시오.
         - 절대로 유저({{user}})의 행동, 대사, 속마음을 직접 인용하거나 대신 묘사하지 마십시오.
@@ -85,9 +94,9 @@ async def chat_with_character(data: ChatRequest):
             }],
             config={
                 "system_instruction": system_instruction_rule,
-                "max_output_tokens": 8192,  # 💡 [변경점 3] 소설이 잘리지 않도록 한도 최대치 개방
+                "max_output_tokens": 8192,  # 💡 소설이 잘리지 않도록 한도 최대치 개방
                 "temperature": 0.8,
-                # 💡 [변경점 4] 서지민 하드코어 묘사 시 100자 입막음(검열) 버그 방지를 위해 필터 완전 해제
+                # 💡 서지민 하드코어 묘사 시 100자 입막음(검열) 버그 방지를 위해 필터 완전 해제
                 "safety_settings": [
                     {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
                     {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
