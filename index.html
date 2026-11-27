@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Gallery - 4x5 Grid</title>
+    <title>Image Gallery - Full Archive</title>
     <style>
-        /* 기본 초기화 및 배경 설정 */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -24,7 +23,6 @@
             margin: 0 auto;
         }
 
-        /* 섹션 구분 스타일 */
         .gallery-section {
             margin-bottom: 60px;
         }
@@ -38,26 +36,22 @@
             color: #1a1a1a;
         }
 
-        /* 핵심: 4열(가로 4개) 그리드 설정 */
-        /* 4x5 형태(한 화면 또는 한 묶음당 20개)의 비율을 유지하며 101장이 자연스럽게 흐르도록 구성 */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 가로 4열 고정 */
-            gap: 20px; /* 이미지 간 간격 */
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
         }
 
-        /* 살짝 둥근 네모 카드 디자인 */
         .grid-item {
             position: relative;
             background-color: #ffffff;
-            border-radius: 14px; /* 살짝 둥근 모서리 */
-            overflow: hidden; /* 둥근 모서리 밖으로 이미지가 튀어나오지 않게 자름 */
-            aspect-ratio: 4 / 5; /* 4:5 세로형 직사각형 비율 유지 (정사각형 원하면 1 / 1로 변경) */
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* 마우스 올렸을 때 살짝 떠오르는 효과 */
         .grid-item:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
@@ -66,11 +60,10 @@
         .grid-item img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* 비율이 다른 이미지도 찌그러지지 않고 꽉 차게 정렬 */
+            object-fit: cover;
             display: block;
         }
 
-        /* 우측 하단 파일명 라벨 (필요 없으면 이 블록 삭제 가능) */
         .item-label {
             position: absolute;
             bottom: 10px;
@@ -84,7 +77,6 @@
             backdrop-filter: blur(4px);
         }
 
-        /* 모바일/태블릿 대응 반응형 처리 */
         @media (max-width: 900px) {
             .grid-container {
                 grid-template-columns: repeat(3, 1fr);
@@ -101,46 +93,36 @@
 </head>
 <body>
 
-<div class="container" id="gallery-root">
-    <!-- 자바스크립트가 여기에 OSW, BYU, LWH 섹션과 이미지를 자동으로 생성함 -->
-</div>
+<div class="container" id="gallery-root"></div>
 
 <script>
-    // 1. 카테고리별 데이터 설정 (이름과 장수)
     const categories = [
         { prefix: 'OSW', count: 24 },
         { prefix: 'BYU', count: 46 },
-        { prefix: 'LWH', count: 31 }
+        { prefix: 'LWH', count: 31 },
+        { prefix: 'DCT', count: 23 },
+        { prefix: 'SJM', count: 41 }
     ];
 
-    // 2. 이미지 경로 및 확장자 설정 (저장소 구조에 맞게 수정할 부분!)
     const imageFolder = './';
     const fileExtension = '.png';
 
     const root = document.getElementById('gallery-root');
 
     categories.forEach(category => {
-        // 섹션 생성
         const section = document.createElement('section');
         section.className = 'gallery-section';
 
-        // 제목 생성 (예: OSW (24))
         const title = document.createElement('h2');
         title.className = 'section-title';
         title.textContent = `${category.prefix} (${category.count})`;
         section.appendChild(title);
 
-        // 그리드 컨테이너 생성
         const grid = document.createElement('div');
         grid.className = 'grid-container';
 
-        // 1번부터 count번까지 이미지 카드 반복 생성
         for (let i = 1; i <= category.count; i++) {
-            // 만약 파일명이 OSW-01, OSW-02 처럼 두 자리수라면 아래 주석을 풀고 그 아래 줄을 지워줘!
-            // const numStr = String(i).padStart(2, '0');
-            const numStr = i; 
-            
-            const fileName = `${category.prefix}-${numStr}`;
+            const fileName = `${category.prefix}-${i}`;
 
             const item = document.createElement('div');
             item.className = 'grid-item';
@@ -148,7 +130,7 @@
             const img = document.createElement('img');
             img.src = `${imageFolder}${fileName}${fileExtension}`;
             img.alt = fileName;
-            img.loading = 'lazy'; // 101장을 한 번에 불러올 때 버벅임 방지 (지연 로딩)
+            img.loading = 'lazy';
 
             const label = document.createElement('span');
             label.className = 'item-label';
